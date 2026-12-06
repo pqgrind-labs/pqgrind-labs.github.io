@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="site.css">
 <script src="site.config.js"></script>
 <script src="site.js"></script>
+<script src="demo.js" defer></script>
 <style>
 body { min-height: 100vh; }
 .op-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(6px); border-bottom: var(--line) solid var(--border); }
@@ -78,6 +79,10 @@ body { min-height: 100vh; }
 .type-line .caret { display: inline-block; width: 0.55em; height: 1.1em; background: var(--accent-fg); margin-left: 2px; vertical-align: -0.2em; animation: blink 1s steps(1) infinite; }
 .dots::after { content: ""; animation: dots 1.5s steps(4) infinite; }
 @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+.watch { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+.watch h2 { font-size: clamp(28px, 4vw, 44px); margin: var(--s-2) 0 var(--s-4); }
+.demo-note { font-size: var(--text-xs); margin-top: var(--s-3); max-width: none; }
+@media (max-width: 860px) { .watch { grid-template-columns: 1fr; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (prefers-reduced-motion: reduce) { .flip .w.out, .flip .w.in, .flip .cur, .type-line .caret { animation: none; } }
 .op-foot { border-top: var(--line) solid var(--border); padding: var(--s-7) 0; font: var(--text-xs)/1.7 var(--font-mono); color: var(--fg-faint); }
@@ -100,6 +105,7 @@ body { min-height: 100vh; }
   <nav aria-label="Main">
     <a href="#manual">Manual</a>
     <a href="spec.html" class="hide-sm">Spec</a>
+    <a href="faq.html" class="hide-sm">FAQ</a>
     <a href="risks.html">Risks</a>
     <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark" title="Light / dark">◐</button>
   </nav>
@@ -125,6 +131,20 @@ body { min-height: 100vh; }
     <a class="btn lg ghost" href="spec.html">Specification</a>
   </div>
   <p class="built">Built with Espresso's PQSB method. Not affiliated. Anon dev.</p>
+</div></section>
+
+<section class="op-sec" id="watch"><div class="wrap">
+  <div class="watch">
+    <div>
+      <p class="eyebrow">Watch it</p>
+      <h2>nonce++ until it fits.</h2>
+      <p class="dim">Every attempt changes the nonce and hashes the withdrawal again. Nine openings must land on the right lengths, and the txid must start with enough zeros for the current wave. Pause it, step it, or pick a wave.</p>
+    </div>
+    <div>
+      <div class="demo" id="demo" aria-label="Simulated nonce search"></div>
+      <p class="dim demo-note"><b>This is a simulation.</b> The txid is a real double SHA-256 of a made-up transaction. The nine signature lengths are drawn at random with made-up odds so that a result shows up within seconds. A real search at the 80-bit level needs about 2<sup>31.8</sup> attempts on average (figure from the PQSB paper). Rows marked • are pinned positions.</p>
+    </div>
+  </div>
 </div></section>
 
 <section class="op-sec" id="what"><div class="wrap">
@@ -233,7 +253,7 @@ $ curl localhost:8801/api/address/&lt;address&gt;</pre></div>
 </main>
 
 <footer class="op-foot"><div class="wrap">
-  <div class="row1"><span id="op-brand-foot"></span><span><a href="#manual">Manual</a><a href="spec.html">Spec</a><a href="risks.html">Risks</a></span></div>
+  <div class="row1"><span id="op-brand-foot"></span><span><a href="#manual">Manual</a><a href="spec.html">Spec</a><a href="faq.html">FAQ</a><a href="risks.html">Risks</a></span></div>
   <p>Built with Espresso’s PQSB method. Not affiliated. Started by anonymous developers, run with anonymous contributors. Nothing here is financial advice.</p>
 </div></footer>
 

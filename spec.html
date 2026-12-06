@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="site.css">
 <script src="site.config.js"></script>
 <script src="site.js"></script>
+<script src="demo.js" defer></script>
 <style>
 .spec h2 { scroll-margin-top: 90px; display: flex; gap: var(--s-3); align-items: baseline; }
 .spec h2 .n, .spec h3 .n { font: 500 var(--text-sm)/1 var(--font-mono); color: var(--accent-fg); }
@@ -48,7 +49,7 @@
     <div class="grp">Mint</div>
     <a href="#s3">3 · Vault</a>
     <a href="#s4">4 · Mint transaction</a>
-    <a href="#s5">5 · Work score</a>
+    <a href="#s5">5 · Work</a>
     <a href="#s6">6 · Difficulty</a>
     <a href="#s7">7 · Validity rules</a>
     <div class="grp">Ledger</div>
@@ -103,7 +104,7 @@ for i in 1..n:
 
     <h2 id="s4"><span class="n">4</span>Mint transaction</h2>
     <div class="code-head"><span>layout</span><span>draft</span></div>
-<pre class="code">input  0   vault (§3)                     value ≥ <span data-cfg="unitsPerMint">1,000</span> sats
+<pre class="code">input  0   vault (§3)                     value ≥ R(m) sats (§6)
 output 0   receiver                       value ≥ units credited     <span class="hl">← new units land here</span>
 output 1   OP_RETURN &lt;declaration&gt;        names output 0
 output k   anything else (change)         carries no new units</pre>
@@ -111,17 +112,20 @@ output k   anything else (change)         carries no new units</pre>
     <p>A single OP_RETURN output with a fixed-length payload: a protocol tag, a version byte, an operation byte and the index of the receiving output. The exact bytes are published with the frozen rules. <span class="dim">Open item: the tag currently in the prototype predates the project name and is under review.</span></p>
     <p>A transaction with more than one declaration <span class="must">MUST</span> be rejected as a mint. Its transfers still apply.</p>
 
-    <h2 id="s5"><span class="n">5</span>Work score</h2>
-<pre class="code">steps   = level(vault) − base_level            <span class="c"># in 8-bit steps</span>
-score   = 256^steps × 2^256 / int(txid)        <span class="c"># txid read as a big-endian 256-bit integer</span>
-valid   = score ≥ difficulty(block)</pre>
-    <p>A smaller txid gives a higher score. A vault one level step higher multiplies the score by 256, matching the 256-fold drop in qualifying transactions. <span class="dim">Byte order of the txid in this comparison is fixed at freeze and covered by test vectors.</span></p>
+    <h2 id="s5"><span class="n">5</span>Work</h2>
+<pre class="code">zeros   = wave(m(h)) − 1                       <span class="c"># from mints in earlier blocks</span>
+valid   = int(txid) &lt; 16^(64 − zeros)          <span class="c"># ≥ `zeros` leading hex zeros</span></pre>
+    <p>The vault itself is the first layer of work: it opens only at level 80 or 88. The txid rule is the second. Each extra leading zero multiplies the expected work by 16. An 88-bit vault is accepted and gets no extra credit. <span class="dim">Byte order is covered by test vectors at freeze.</span></p>
+    <div class="demo" id="demo" aria-label="Simulated nonce search" style="margin:var(--s-5) 0 var(--s-2)"></div>
+    <p class="dim" style="font-size:var(--text-xs);max-width:none"><b>Simulation, not the rule.</b> The txid is a real double SHA-256 of a made-up transaction; the nine lengths are drawn with made-up odds so a result shows up within seconds. A real 80-bit search needs about 2<sup>31.8</sup> attempts on average.</p>
 
     <h2 id="s6"><span class="n">6</span>Difficulty</h2>
-    <p data-diff="waves">Fixed steps keyed on the number of valid mints so far. The value at the start of a block applies to every mint in that block; a step change takes effect from the next block.</p>
-    <div class="table-wrap" data-diff="waves"><table class="data"><thead><tr><th>Mints so far</th><th class="num">Difficulty multiplier</th></tr></thead><tbody id="wave-rows"></tbody></table></div>
-    <p data-diff="retarget" hidden>Adjusted every <span data-cfg="retargetInterval">TBD</span> valid mints toward a target pace, with a bounded step per adjustment.</p>
-    <div class="alert info"><strong>Open</strong><p>Three schedules have been written down in project materials. The one in force is the one in the frozen rules.</p></div>
+    <p>Leading-zero waves, in the shape of Bitcoin's halvings: each wave asks for one more leading zero in the txid and pays half as many units per mint.</p>
+<pre class="code">wave(m) = smallest n ≥ 1 with m &lt; END[n]
+R(m)    = 1000 &gt;&gt; (wave(m) − 1)                <span class="c"># units per mint, integer halving</span></pre>
+    <p><code>zeros</code> is read from mints in earlier blocks. <code>R</code> is taken from the mint's own number, so the total is exact.</p>
+    <div class="table-wrap"><table class="data"><thead><tr><th>Wave</th><th>Mints</th><th>txid starts with</th><th class="num">Units per mint</th><th class="num">Units in wave</th></tr></thead><tbody id="wave-rows"></tbody></table></div>
+    <div class="alert info"><strong>Pending freeze</strong><p>These are the numbers of the current draft. Only the frozen rules, published with their SHA-256, are in force.</p></div>
 
     <h2 id="s7"><span class="n">7</span>Validity rules</h2>
     <p>Evaluated in order. The first rule that fails is recorded as the reason.</p>
@@ -133,8 +137,8 @@ valid   = score ≥ difficulty(block)</pre>
       <li>The witness has the shape the template requires: every position, every pin tag.</li>
       <li>The declaration names output 0.</li>
       <li>The vault input value is ≥ units per mint.</li>
-      <li>Work score ≥ difficulty at the start of the block (§5, §6).</li>
-      <li>Valid mints so far &lt; <span data-cfg="maxMints">21,000</span>.</li>
+      <li>txid has at least the leading zeros required at the start of the block (§5, §6).</li>
+      <li>Valid mints so far &lt; <span data-cfg="maxMints">164,850</span>.</li>
     </ol>
     <p>Mints in the same block are counted in block order. A mint that would exceed the cap is rejected with rule R09.</p>
 
@@ -159,9 +163,9 @@ valid   = score ≥ difficulty(block)</pre>
 
     <h2 id="s11"><span class="n">11</span>Parameters</h2>
     <div class="table-wrap"><table class="data"><thead><tr><th>Name</th><th class="num">Draft value</th><th>Note</th></tr></thead><tbody>
-      <tr><td class="mono">units_per_mint</td><td class="num" data-cfg="unitsPerMint">1,000</td><td>sats on output 0 that become units</td></tr>
-      <tr><td class="mono">max_mints</td><td class="num" data-cfg="maxMints">21,000</td><td>cap on valid mints</td></tr>
-      <tr><td class="mono">max_supply</td><td class="num" data-cfg="supply">21,000,000</td><td>units_per_mint × max_mints</td></tr>
+      <tr><td class="mono">units_per_mint</td><td class="num">R(m)</td><td>1,000 in wave 1, halving each wave; marks the first R sats of input 0</td></tr>
+      <tr><td class="mono">max_mints</td><td class="num" data-cfg="maxMints">164,850</td><td>cap on valid mints</td></tr>
+      <tr><td class="mono">max_supply</td><td class="num" data-cfg="supply">20,899,200</td><td>sum of all waves; just under 21,000,000</td></tr>
       <tr><td class="mono">base_level</td><td class="num"><span data-cfg="baseLevel">80</span> bit</td><td>lowest accepted vault level</td></tr>
       <tr><td class="mono">positions</td><td class="num">draft</td><td>grinding parameter; set at freeze</td></tr>
       <tr><td class="mono">required_len</td><td class="num">draft</td><td>per position and level; set at freeze</td></tr>
@@ -186,8 +190,8 @@ draft    grinding parameters no longer fixed in this document</pre>
 <div id="site-footer"></div>
 <script>
 (function () {
-  var W = (window.SITE.rules.difficulty || {}).waves || [], prev = 0, rows = "";
-  W.forEach(function (w) { rows += "<tr><td class=\"mono\">" + prev.toLocaleString("en-US") + " – " + (w[0] - 1).toLocaleString("en-US") + "</td><td class=\"num\">" + w[1] + "×</td></tr>"; prev = w[0]; });
+  var W = (window.SITE.rules.difficulty || {}).zeroWaves || [], prev = 0, rows = "", f = function (n) { return n.toLocaleString("en-US"); };
+  W.forEach(function (w, i) { rows += "<tr><td>" + (i + 1) + "</td><td class=\"mono\">" + f(prev + 1) + " – " + f(w[0]) + "</td><td class=\"mono\">" + (w[1] ? "0".repeat(w[1]) : "anything") + "</td><td class=\"num\">" + f(w[2]) + "</td><td class=\"num\">" + f((w[0] - prev) * w[2]) + "</td></tr>"; prev = w[0]; });
   var el = document.getElementById("wave-rows"); if (el) el.innerHTML = rows;
 })();
 </script>

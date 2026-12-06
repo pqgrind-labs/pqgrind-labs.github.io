@@ -29,7 +29,7 @@
   var R = C.rules || {}, D = R.difficulty || {};
   var values = {
     name: C.name, ticker: C.ticker, lab: C.lab,
-    unitsPerMint: num(R.unitsPerMint), maxMints: num(R.maxMints), supply: num(R.unitsPerMint * R.maxMints),
+    unitsPerMint: num(R.unitsPerMint), maxMints: num(R.maxMints), supply: num(R.supply || R.unitsPerMint * R.maxMints),
     baseLevel: R.baseLevel, topLevel: R.topLevel,
     startHeight: L.startHeight ? num(L.startHeight) : "TBD",
     rulesHash: L.rulesHash || "TBD", rulesVersion: L.rulesVersion || "draft",
@@ -40,7 +40,7 @@
   window.SITE_VALUES = values;
 
   var PAGES = [
-    ["index.html", "Home"], ["spec.html", "Spec"], ["faq.html", "FAQ"], ["risks.html", "Risks"]
+    ["index.html#manual", "Manual"], ["spec.html", "Spec"], ["faq.html", "FAQ"], ["risks.html", "Risks"]
   ];
   var TOOLS = [];
   var here = (location.pathname.split("/").pop() || "index.html");
@@ -65,7 +65,7 @@
   window.SITE_LABMARK = labMark;
 
   function header() {
-    return '<div class="notice-strip" role="note"><div class="wrap">' + notice + ' <a href="risks.html#affiliation">Details</a></div></div>' +
+    return '' +
       '<header class="site-header"><div class="wrap">' +
       '<a class="brand" href="index.html" aria-label="' + C.lab + ' — overview">' + labMark() +
       '<span class="lab">' + labWord() + '</span></a>' +

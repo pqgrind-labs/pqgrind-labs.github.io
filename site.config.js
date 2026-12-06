@@ -4,7 +4,7 @@ window.SITE = {
   /* ---- naming ---------------------------------------------------------- */
   lab: "PQGrind Labs",         // the name the developers publish under; header, footer, docs
   name: "PQGrind",             // the experiment and its token; header, titles, body copy
-  ticker: "PQG",               // unit name in tables and the explorer (availability not checked)
+  ticker: "PQSB",              // unit name; protocol is PQGrind, unit is PQSB (settled 12-05)
   // true while the project name is the same as the method name published by
   // Espresso Systems. Switches the non-affiliation notice to the longer form.
   nameSharesMethodName: false,
@@ -34,16 +34,20 @@ window.SITE = {
 
   /* ---- rule numbers (draft until frozen) ------------------------------- */
   rules: {
-    unitsPerMint: 1000,
-    maxMints: 21000,
+    /* Draft C (pending freeze), same numbers as 发行筹备/docs/reference/constants.md.
+       Wave n asks for n-1 leading hex zeros in the txid and pays half as many units per mint. */
+    unitsPerMint: 1000,        // wave 1; halves each wave (R = 1000 >> zeros)
+    maxMints: 164850,          // R would be 0 from here on
+    supply: 20899200,          // sum over all waves; just under 21,000,000, as in Bitcoin
     baseLevel: 80,
-    topLevel: 88,
-    /* "waves"    : fixed table keyed on the mint count (what the prototype indexer runs today)
-       "retarget" : Bitcoin-style adjustment every `interval` mints
-       The two are mutually exclusive. Pick one before the rules are published. */
+    topLevel: 88,              // accepted, no extra credit
     difficulty: {
-      model: "waves",
-      waves: [ [12000, 1], [18000, 32], [21000, 1024] ],   // [mint count below which it applies, multiplier]
+      model: "zeros",
+      /* [last mint of the wave, leading hex zeros required, units per mint] */
+      zeroWaves: [ [3150, 0, 1000], [17850, 1, 500], [38850, 2, 250], [64050, 3, 125], [80850, 4, 62],
+                   [97650, 5, 31], [114450, 6, 15], [131250, 7, 7], [148050, 8, 3], [164850, 9, 1] ],
+      /* Draft A, kept only for the older prototype pages; not in force */
+      waves: [ [12000, 1], [18000, 32], [21000, 1024] ],
       retarget: { interval: 2016, targetBlocks: null, maxStep: 4 }
     }
   },
