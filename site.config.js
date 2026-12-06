@@ -18,14 +18,10 @@ window.SITE = {
   phase: "teaser",
 
   /* ---- launch schedule -------------------------------------------------
-     track: null  -> every date shows as "TBD"
-     track: "A"   -> the slower schedule     track: "B" -> the faster schedule */
+     track: null -> every date shows as "TBD". Dates are added here only once announced. */
   launch: {
     track: null,
-    tracks: {
-      A: { publish: "2026-12-14", freeze: "2026-12-21", start: "2027-01-01", startNote: "" },
-      B: { publish: "2026-12-09", freeze: "2026-12-15", start: "2026-12-21", startNote: "week of" }
-    },
+    tracks: {},
     startHeight: null,         // integer, set on freeze day. Never show an estimate as if it were final.
     countdownTo: null,           // ISO time for the home-page countdown, e.g. "2027-01-01T00:00:00Z"; an estimate, the start is a block height
     rulesHash: null,           // SHA-256 of the frozen rules document
@@ -34,7 +30,7 @@ window.SITE = {
 
   /* ---- rule numbers (draft until frozen) ------------------------------- */
   rules: {
-    /* Draft C (pending freeze), same numbers as 发行筹备/docs/reference/constants.md.
+    /* Draft C (pending freeze), same numbers as the manual's Reference: Constants page.
        Wave n asks for n-1 leading hex zeros in the txid and pays half as many units per mint. */
     unitsPerMint: 1000,        // wave 1; halves each wave (R = 1000 >> zeros)
     maxMints: 164850,          // R would be 0 from here on
