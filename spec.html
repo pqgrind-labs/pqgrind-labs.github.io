@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Specification (draft) — {name}</title>
+<title>Specification (draft) — PQGrind</title>
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="site.css">
@@ -11,180 +11,47 @@
 <script src="site.js"></script>
 <script src="demo.js" defer></script>
 <style>
-.spec h2 { scroll-margin-top: 90px; display: flex; gap: var(--s-3); align-items: baseline; }
-.spec h2 .n, .spec h3 .n { font: 500 var(--text-sm)/1 var(--font-mono); color: var(--accent-fg); }
-.spec h3 { scroll-margin-top: 90px; font-size: var(--text-md); margin-top: var(--s-5); }
-.spec .must { font: 600 var(--text-xs)/1 var(--font-mono); letter-spacing: 0.06em; color: var(--fg); }
-.spec .rule { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--fg-dim); margin-right: var(--s-2); }
-.spec ol.rules { list-style: none; padding: 0; counter-reset: r; }
-.spec ol.rules li { counter-increment: r; position: relative; padding: var(--s-2) 0 var(--s-2) 8ch; border-bottom: var(--line) dashed var(--border); margin: 0; }
-.spec ol.rules li::before { content: "R" counter(r, decimal-leading-zero); position: absolute; left: 0; font: 600 var(--text-sm)/1.6 var(--font-mono); color: var(--accent-fg); }
-.spec .toc .grp { font: 500 var(--text-xs)/1.4 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--fg-faint); margin: var(--s-3) 0 var(--s-1); }
-.spec .toc .grp:first-child { margin-top: 0; }
-.spec .status-row { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font: var(--text-sm)/1.6 var(--font-mono); color: var(--fg-dim); margin-top: var(--s-4); }
-.spec .status-row b { color: var(--fg); font-weight: 600; }
+.si h2 { font-size: var(--text-xl); margin: var(--s-7) 0 var(--s-3); }
+.si .prose-w > * { max-width: 76ch; }
+.si .prose-w > .table-wrap, .si .prose-w > .demo, .si .prose-w > pre { max-width: 860px; }
+.si ol.mint li { margin-bottom: var(--s-2); }
+.si .go { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
 </style>
 </head>
 <body>
 <div id="site-header"></div>
-<main class="spec">
+<main class="si">
 <div class="wrap page-head">
-  <span class="eyebrow">Specification · <b>draft</b></span>
-  <h1><span data-cfg="name">PQGrind</span> mint rules</h1>
-  <p class="lead">What an indexer must do to arrive at the same ledger as every other indexer. Written as rules, not as advice. Where a value is not settled, this document says so instead of guessing.</p>
-  <div class="status-row">
-    <span>version <b data-cfg="rulesVersion">draft</b></span>
-    <span>sha-256 <b data-cfg="rulesHash">TBD</b></span>
-    <span>start height <b data-cfg="startHeight">TBD</b></span>
-    <span>network <b>bitcoin mainnet · testnet for rehearsal</b></span>
-  </div>
+  <span class="eyebrow">Specification · <b>draft, pending freeze</b></span>
+  <h1>How a mint works</h1>
+  <p class="lead">A short introduction. The normative rules, the ones an indexer follows, are in the manual's Protocol Specification.</p>
+  <div class="go"><a class="btn primary" href="https://docs.pqgrind.com/protocol/">Read the full specification</a><a class="btn ghost" href="https://docs.pqgrind.com/reference/constants.html">Constants and difficulty</a></div>
 </div>
 
-<div class="wrap with-toc">
-  <nav class="toc" aria-label="Sections">
-    <div class="grp">Basics</div>
-    <a href="#s0">0 · Status</a>
-    <a href="#s1">1 · Overview</a>
-    <a href="#s2">2 · Terms</a>
-    <div class="grp">Mint</div>
-    <a href="#s3">3 · Vault</a>
-    <a href="#s4">4 · Mint transaction</a>
-    <a href="#s5">5 · Work</a>
-    <a href="#s6">6 · Difficulty</a>
-    <a href="#s7">7 · Validity rules</a>
-    <div class="grp">Ledger</div>
-    <a href="#s8">8 · Units and transfers</a>
-    <a href="#s9">9 · Indexer</a>
-    <a href="#s10">10 · Reorganisations</a>
-    <div class="grp">Reference</div>
-    <a href="#s11">11 · Parameters</a>
-    <a href="#s12">12 · Implementations</a>
-    <a href="#s13">13 · Changes</a>
-  </nav>
+<div class="wrap prose-w">
+  <h2>A mint is a Bitcoin transaction</h2>
+  <ol class="mint">
+    <li>Input 0 spends a <b>PQSB-segwit lock with pins</b>, the script published by Espresso Systems. Bitcoin nodes accept the spend only at level 80 or 88, after a search. That is the first layer of work, enforced by Bitcoin itself.</li>
+    <li>The transaction ID starts with as many hex zeros as the current wave asks for. That is the second layer, checked by indexers.</li>
+    <li>An <code>OP_RETURN</code> output carries the claim, a Runes runestone (proposed: <code>6a5d087fd0a2cd92b4a013</code>).</li>
+  </ol>
+  <p>A valid mint marks the first <code>R</code> satoshis of input 0. Each marked satoshi is one <b data-cfg="ticker">PQSB</b> unit, and units travel with satoshis, first in, first out.</p>
 
-  <div class="prose">
+  <h2>Work</h2>
+<pre class="code">zeros   = wave(m) − 1                     <span class="c"># m = valid mints in earlier blocks</span>
+valid   = int(txid) &lt; 16^(64 − zeros)     <span class="c"># ≥ `zeros` leading hex zeros</span></pre>
+  <p>Each extra leading zero multiplies the expected work by 16. An 88-bit lock is accepted and gets no extra credit.</p>
+  <div class="demo" id="demo" aria-label="Simulated nonce search" style="margin:var(--s-5) 0 var(--s-2)"></div>
+  <p class="dim" style="font-size:var(--text-xs);max-width:none"><b>Simulation, not the rule.</b> The txid is a real double SHA-256 of a made-up transaction; the nine lengths are drawn with made-up odds so a result shows up within seconds. A real 80-bit search needs about 2<sup>31.8</sup> attempts on average.</p>
 
-    <h2 id="s0"><span class="n">0</span>Status of this document</h2>
-    <div class="alert warn"><strong>Draft. Not frozen.</strong><p>Every value below may change until the rules are frozen and their SHA-256 is published. Grinding parameters (number of positions, signature lengths, levels) are inputs to the rules, not constants of them. Do not build anything that depends on a value from this draft.</p></div>
-    <p>The key words <span class="must">MUST</span>, <span class="must">MUST NOT</span> and <span class="must">MAY</span> are used in their usual sense. This project uses the PQSB vault construction published by Espresso Systems; the construction itself is defined by their paper, not by this document.</p>
+  <h2>Waves</h2>
+  <p>Each wave asks for one more leading zero and pays half as many units per mint, in the shape of Bitcoin's halvings.</p>
+<pre class="code">R(m)    = 1000 &gt;&gt; (wave(m) − 1)           <span class="c"># units per mint, integer halving</span></pre>
+  <div class="table-wrap"><table class="data"><thead><tr><th>Wave</th><th>Mints</th><th>txid starts with</th><th class="num">Units per mint</th><th class="num">Units in wave</th></tr></thead><tbody id="wave-rows"></tbody></table></div>
+  <p class="dim">Total if every mint happens: <b data-cfg="supply">20,899,200</b> units, just under 21,000,000, as in Bitcoin.</p>
+  <div class="alert info"><strong>Pending freeze</strong><p>These are draft numbers. Only the frozen rules, published with their SHA-256, are in force.</p></div>
 
-    <h2 id="s1"><span class="n">1</span>Overview</h2>
-    <p>A mint is a Bitcoin transaction that spends a PQSB-method vault, carries a mint declaration, and whose txid is low enough to meet the difficulty in force. The sats on output 0 of such a transaction become the new units. After that, units follow sats through ordinary transactions, first in, first out.</p>
-<pre class="code">for each block from start_height:
-    for each tx in block order:
-        apply_transfers(tx)                 # §8
-        if has_declaration(tx):
-            verdict = check_mint(tx, block) # §7
-            record(tx, verdict)
-            if verdict.ok: credit(tx.out[0], units_per_mint)
-    ledger_hash = H(ledger_hash ‖ block_state)   # §9</pre>
-
-    <h2 id="s2"><span class="n">2</span>Terms</h2>
-    <dl class="kv" style="grid-template-columns:14ch minmax(0,1fr)">
-      <dt>vault</dt><dd>A P2WSH output whose script follows the PQSB construction at a given level.</dd>
-      <dt>commitment</dt><dd>A hash, inside the vault script, of a secret only the owner knows.</dd>
-      <dt>position</dt><dd>One slot of the withdrawal witness. Each position takes one opening and one signature of a required length.</dd>
-      <dt>opening</dt><dd>The secret revealed for a commitment at withdrawal time.</dd>
-      <dt>pinned</dt><dd>A position whose commitment is fixed in advance rather than chosen per transaction.</dd>
-      <dt>level</dt><dd>The security parameter of a vault, in bits. Higher levels demand shorter signatures.</dd>
-      <dt>nonce</dt><dd>nLockTime and nSequence of the withdrawal, varied by the owner until every position is satisfied.</dd>
-      <dt>grind</dt><dd>The search over nonces.</dd>
-      <dt>unit</dt><dd>The token. One unit is one marked sat.</dd>
-      <dt>indexer</dt><dd>A program that applies these rules to the chain and publishes balances, verdicts and a ledger hash.</dd>
-    </dl>
-
-    <h2 id="s3"><span class="n">3</span>Vault</h2>
-    <p>Input 0 of a mint <span class="must">MUST</span> spend a P2WSH output whose witness script equals, byte for byte, the published vault template for some level ≥ the base level. The template is generated from the parameters in §11; an indexer <span class="must">MUST</span> regenerate it and compare, not pattern-match.</p>
-<pre class="code"><span class="c"># shape of the withdrawal witness (draft)</span>
-witness = [ sig_1, opening_1, …, sig_n, opening_n, pin_tags, ecdsa_sig, witness_script ]
-for i in 1..n:
-    len(sig_i) == required_len(level, i)     <span class="c"># exact, not ≤</span>
-    HASH160(opening_i) ∈ commitments(witness_script)</pre>
-    <p>A vault address works once. Rules do not stop anyone from funding a used vault; wallets <span class="must">MUST</span> refuse to.</p>
-
-    <h2 id="s4"><span class="n">4</span>Mint transaction</h2>
-    <div class="code-head"><span>layout</span><span>draft</span></div>
-<pre class="code">input  0   vault (§3)                     value ≥ R(m) sats (§6)
-output 0   receiver                       value ≥ units credited     <span class="hl">← new units land here</span>
-output 1   OP_RETURN &lt;declaration&gt;        names output 0
-output k   anything else (change)         carries no new units</pre>
-    <h3><span class="n">4.1</span> Declaration</h3>
-    <p>A single OP_RETURN output with a fixed-length payload: a protocol tag, a version byte, an operation byte and the index of the receiving output. The exact bytes are published with the frozen rules. <span class="dim">Open item: the tag currently in the prototype predates the project name and is under review.</span></p>
-    <p>A transaction with more than one declaration <span class="must">MUST</span> be rejected as a mint. Its transfers still apply.</p>
-
-    <h2 id="s5"><span class="n">5</span>Work</h2>
-<pre class="code">zeros   = wave(m(h)) − 1                       <span class="c"># from mints in earlier blocks</span>
-valid   = int(txid) &lt; 16^(64 − zeros)          <span class="c"># ≥ `zeros` leading hex zeros</span></pre>
-    <p>The vault itself is the first layer of work: it opens only at level 80 or 88. The txid rule is the second. Each extra leading zero multiplies the expected work by 16. An 88-bit vault is accepted and gets no extra credit. <span class="dim">Byte order is covered by test vectors at freeze.</span></p>
-    <div class="demo" id="demo" aria-label="Simulated nonce search" style="margin:var(--s-5) 0 var(--s-2)"></div>
-    <p class="dim" style="font-size:var(--text-xs);max-width:none"><b>Simulation, not the rule.</b> The txid is a real double SHA-256 of a made-up transaction; the nine lengths are drawn with made-up odds so a result shows up within seconds. A real 80-bit search needs about 2<sup>31.8</sup> attempts on average.</p>
-
-    <h2 id="s6"><span class="n">6</span>Difficulty</h2>
-    <p>Leading-zero waves, in the shape of Bitcoin's halvings: each wave asks for one more leading zero in the txid and pays half as many units per mint.</p>
-<pre class="code">wave(m) = smallest n ≥ 1 with m &lt; END[n]
-R(m)    = 1000 &gt;&gt; (wave(m) − 1)                <span class="c"># units per mint, integer halving</span></pre>
-    <p><code>zeros</code> is read from mints in earlier blocks. <code>R</code> is taken from the mint's own number, so the total is exact.</p>
-    <div class="table-wrap"><table class="data"><thead><tr><th>Wave</th><th>Mints</th><th>txid starts with</th><th class="num">Units per mint</th><th class="num">Units in wave</th></tr></thead><tbody id="wave-rows"></tbody></table></div>
-    <div class="alert info"><strong>Pending freeze</strong><p>These are the numbers of the current draft. Only the frozen rules, published with their SHA-256, are in force.</p></div>
-
-    <h2 id="s7"><span class="n">7</span>Validity rules</h2>
-    <p>Evaluated in order. The first rule that fails is recorded as the reason.</p>
-    <ol class="rules">
-      <li>The transaction is confirmed in a block at height ≥ start height.</li>
-      <li>It carries exactly one declaration (§4.1).</li>
-      <li>Input 0 spends a P2WSH output.</li>
-      <li>The witness script equals the vault template for a level ≥ the base level (§3).</li>
-      <li>The witness has the shape the template requires: every position, every pin tag.</li>
-      <li>The declaration names output 0.</li>
-      <li>The vault input value is ≥ units per mint.</li>
-      <li>txid has at least the leading zeros required at the start of the block (§5, §6).</li>
-      <li>Valid mints so far &lt; <span data-cfg="maxMints">164,850</span>.</li>
-    </ol>
-    <p>Mints in the same block are counted in block order. A mint that would exceed the cap is rejected with rule R09.</p>
-
-    <h2 id="s8"><span class="n">8</span>Units and transfers</h2>
-<pre class="code">def apply_transfers(tx):
-    marked = concat(units_by_sat(inp) for inp in tx.inputs)   <span class="c"># in input order</span>
-    cursor = 0
-    for out in tx.outputs:                                     <span class="c"># in output order</span>
-        if is_op_return(out): continue                         <span class="c"># OP_RETURN takes no sats</span>
-        assign(out, marked[cursor : cursor + out.value])
-        cursor += out.value
-    burn(marked[cursor:])                                      <span class="c"># left in the fee: destroyed</span></pre>
-    <p>One unit is one marked sat. Ordering is everything: a wallet that reorders or merges outputs without knowing this can destroy units. Units on a mint transaction’s inputs are transferred before new units are credited.</p>
-
-    <h2 id="s9"><span class="n">9</span>Indexer</h2>
-    <p>An indexer <span class="must">MUST</span> publish, per block: the verdict for every transaction that carries a declaration, the balance changes, and a running ledger hash. Two indexers that agree on the ledger hash at a height agree on every balance at that height.</p>
-<pre class="code">ledger_hash(h) = SHA256( ledger_hash(h−1) ‖ height ‖ block_hash ‖ sorted(balance_changes(h)) )</pre>
-    <p class="dim">Serialization of balance changes is fixed at freeze.</p>
-
-    <h2 id="s10"><span class="n">10</span>Reorganisations</h2>
-    <p>When an indexer’s tip leaves the best chain it <span class="must">MUST</span> roll back to the fork point and re-apply. A mint in an orphaned block is not a mint. Interfaces <span class="must">SHOULD</span> show a mint as settled only after several confirmations.</p>
-
-    <h2 id="s11"><span class="n">11</span>Parameters</h2>
-    <div class="table-wrap"><table class="data"><thead><tr><th>Name</th><th class="num">Draft value</th><th>Note</th></tr></thead><tbody>
-      <tr><td class="mono">units_per_mint</td><td class="num">R(m)</td><td>1,000 in wave 1, halving each wave; marks the first R sats of input 0</td></tr>
-      <tr><td class="mono">max_mints</td><td class="num" data-cfg="maxMints">164,850</td><td>cap on valid mints</td></tr>
-      <tr><td class="mono">max_supply</td><td class="num" data-cfg="supply">20,899,200</td><td>sum of all waves; just under 21,000,000</td></tr>
-      <tr><td class="mono">base_level</td><td class="num"><span data-cfg="baseLevel">80</span> bit</td><td>lowest accepted vault level</td></tr>
-      <tr><td class="mono">positions</td><td class="num">draft</td><td>grinding parameter; set at freeze</td></tr>
-      <tr><td class="mono">required_len</td><td class="num">draft</td><td>per position and level; set at freeze</td></tr>
-      <tr><td class="mono">start_height</td><td class="num" data-cfg="startHeight">TBD</td><td>published the day the rules freeze</td></tr>
-    </tbody></table></div>
-
-    <h2 id="s12"><span class="n">12</span>Implementations</h2>
-    <div class="table-wrap"><table class="data"><thead><tr><th>Component</th><th>Language</th><th>Status</th></tr></thead><tbody>
-      <tr><td>Reference indexer</td><td>Python</td><td><span class="tag warn">Prototype, private test chain</span></td></tr>
-      <tr><td>Second, independent indexer</td><td>—</td><td><span class="tag fail">None yet</span></td></tr>
-      <tr><td>Reference miner</td><td>Python</td><td><span class="tag warn">Prototype; too slow at the base level</span></td></tr>
-      <tr><td>Test vectors</td><td>—</td><td><span class="tag fail">Not yet published</span></td></tr>
-    </tbody></table></div>
-    <p>Open source, published before minting starts. Links will appear on this site and nowhere else.</p>
-
-    <h2 id="s13"><span class="n">13</span>Changes</h2>
-<pre class="code">draft    name changed to PQGrind; declaration tag under review
-draft    grinding parameters no longer fixed in this document</pre>
-  </div>
+  <div class="go" style="margin:var(--s-7) 0 var(--s-8)"><a class="btn primary" href="https://docs.pqgrind.com/protocol/">Full specification</a><a class="btn ghost" href="https://docs.pqgrind.com/">Manual</a></div>
 </div>
 </main>
 <div id="site-footer"></div>
