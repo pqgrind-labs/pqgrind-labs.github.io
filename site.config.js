@@ -23,7 +23,7 @@ window.SITE = {
     track: null,
     tracks: {},
     startHeight: null,         // integer, set on freeze day. Never show an estimate as if it were final.
-    countdownTo: null,           // ISO time for the home-page countdown, e.g. "2027-01-01T00:00:00Z"; an estimate, the start is a block height
+    countdownTo: null,           // ISO time for the home-page countdown, format "YYYY-MM-DDTHH:MM:SSZ"; an estimate, the start is a block height
     rulesHash: null,           // SHA-256 of the frozen rules document
     rulesVersion: null         // e.g. "v1.0"
   },
