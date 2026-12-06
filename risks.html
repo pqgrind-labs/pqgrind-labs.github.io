@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Risks — {name}</title>
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+<script src="site.config.js"></script>
+<script src="site.js"></script>
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+<div class="wrap page-head">
+  <span class="eyebrow">Risks · <b>read before anything else</b></span>
+  <h1>How you can lose money here</h1>
+  <p class="lead">This is an experiment run by a small anonymous group. The software has had no audit. Use only an amount you can lose entirely.</p>
+</div>
+
+<div class="wrap with-toc">
+  <nav class="toc" aria-label="On this page">
+    <a href="#affiliation">Who this is, and is not</a>
+    <a href="#interests">The developers’ interests</a>
+    <a href="#funds">Your bitcoin</a>
+    <a href="#token">The token</a>
+    <a href="#operation">Operating mistakes</a>
+    <a href="#protocol">The method</a>
+    <a href="#network">Network and policy</a>
+    <a href="#legal">Law and tax</a>
+  </nav>
+  <div class="prose">
+
+    <div class="alert danger"><strong>In one paragraph</strong>
+      <p>Fees you pay are gone whether or not your mint counts. Units can be destroyed by an ordinary wallet. The token may have no value and no market. The ledger exists only in indexer software, written by the project, which may contain mistakes. Nobody will reimburse a loss.</p></div>
+
+    <h2 id="affiliation">Who this is, and is not</h2>
+    <p>This is an unofficial, independent public experiment. PQSB is the name of a method published by Espresso Systems, and this project only builds an experiment on top of that public method. Espresso Systems and the authors of the PQSB paper have no relationship with it: they did not take part in, review or endorse this token, and none of their logos, colours or page designs are used. The same holds for every other project, wallet, explorer and company whose name appears on this site; names are used only to state facts.</p>
+    <p data-name-note>The token carries the same four letters as the method. That can make it look as if it came from the method’s authors. It did not.</p>
+    <p>The project was started by anonymous developers, who wrote the rules and the tools, and is run together with anonymous contributors. <span data-cfg="lab">PQGrind Labs</span> is the name the project publishes under; it is a label, not a company. There is no company, no foundation and no support desk. Anyone can take part; nobody is in charge of making it work for you. If the developers stop, nobody is obliged to continue.</p>
+
+    <h2 id="interests">The developers’ interests</h2>
+    <ul>
+      <li>No premine, no presale, no team allocation.</li>
+      <li>The rules, the indexer and the reference miner are published before minting starts.</li>
+      <li>Minting opens at the announced height for everyone, including the developers. The developers have had the tools longer than anyone else and may mint under the same rules.</li>
+      <li>The developers, the contributors and people they know may mint from the start under the same rules, and may sell what they mint.</li>
+      <li>The public miner is a reference implementation. Faster private implementations exist, including the developers’.</li>
+      <li>Until other people run indexers and a second implementation exists, the project alone decides how the rules are read.</li>
+    </ul>
+
+    <h2 id="funds">Your bitcoin</h2>
+    <ul>
+      <li><b>Fees are spent regardless.</b> A mint is two transactions. If the withdrawal is rejected by the rules, confirms after the difficulty has risen, or loses a race, you have paid for block space and received nothing.</li>
+      <li><b>No fee bumping.</b> The fee is part of what gets hashed. A stuck withdrawal cannot be replaced without a new search.</li>
+      <li><b>Crowding.</b> Many people minting at once push fee rates up, mostly for each other.</li>
+      <li><b>Software faults.</b> A bug in the miner can build a transaction that loses the vault’s contents. Use fresh keys and small amounts only.</li>
+      <li><b>Fake tools.</b> A “miner” from any source other than the links published on this site should be assumed to steal keys.</li>
+    </ul>
+
+    <h2 id="token">The token</h2>
+    <ul>
+      <li>The token comes with no guarantee of any value, and minting costs Bitcoin miner fees. It carries no claim on anything and may be worth nothing.</li>
+      <li>There may never be anywhere to trade it. No listing is planned or promised.</li>
+      <li>Hash power decides who mints. A large operator can take most of a difficulty step, including the first one, within hours.</li>
+      <li>Indexers can disagree. Then there are two ledgers and no authority to pick one.</li>
+      <li>If a flaw in the rules is exploited on mainnet, the possible responses (declaring part of the ledger void, or replacing the rules) both damage every holder.</li>
+    </ul>
+
+    <h2 id="operation">Operating mistakes</h2>
+    <ul>
+      <li><b>Spending a token-bearing output by accident.</b> To any ordinary wallet it is a 1,000-sat coin. If it is used as a fee or merged carelessly, the units are destroyed or end up with someone else.</li>
+      <li><b>Reusing a vault.</b> A vault address works once. Coins sent to it after its withdrawal can be taken by others.</li>
+      <li><b>Losing the backup.</b> A funded vault without its backup cannot be opened.</li>
+      <li><b>Editing after the search.</b> Any change to fee, amounts or addresses invalidates the nonce.</li>
+    </ul>
+    <p>The <a href="index.html#manual">manual</a> lists these with what to do in each case.</p>
+
+    <h2 id="protocol">The method</h2>
+    <p>These are limits the PQSB paper states about its own construction. They are summarised here; read the paper for the exact wording.</p>
+    <ul>
+      <li>The construction has had no independent review, and one part of its security argument is not machine-checked.</li>
+      <li>A level describes protection for a withdrawal while it is in flight, between broadcast and confirmation. The paper says it has not formally established when a level is sufficient for Bitcoin.</li>
+      <li>The experiments use nLockTime and nSequence as the nonce, which is outside the model the proofs are written for.</li>
+      <li>Each lock is single-use.</li>
+      <li>Each withdrawal also carries an ordinary ECDSA signature.</li>
+    </ul>
+    <p>On top of that, this project’s own additions (the mint condition, the difficulty schedule, the first-in-first-out transfer rule and the indexer) have been reviewed by nobody but their author. How cheaply a third party could copy a broadcast withdrawal and redirect the mint to themselves is bounded by the vault’s level and has not been analysed further.</p>
+
+    <h2 id="network">Network and policy</h2>
+    <ul>
+      <li>The withdrawal relies on today’s default relay rules. If node operators or miners filter scripts of this shape, minting gets harder or stops.</li>
+      <li>Each mint consumes block space for no purpose other than itself. Expect criticism, and expect that some of it is fair.</li>
+      <li>A chain reorganisation can undo a mint that looked confirmed.</li>
+    </ul>
+
+    <h2 id="legal">Law and tax</h2>
+    <p>Rules about tokens differ by country and can apply to you personally. Finding out is your responsibility. Nothing on this site is legal, tax or financial advice, and no one involved is offering any.</p>
+  </div>
+</div>
+</main>
+<div id="site-footer"></div>
+<script>
+if (!window.SITE.nameSharesMethodName) document.querySelector("[data-name-note]").hidden = true;
+</script>
+</body>
+</html>

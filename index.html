@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{name} — grinding out proof</title>
+<meta name="description" content="Grind a vault withdrawal. Prove the work. Mint a token. A social experiment in post-quantum spending on Bitcoin. Built with Espresso's PQSB method. Not affiliated.">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+<script src="site.config.js"></script>
+<script src="site.js"></script>
+<style>
+body { min-height: 100vh; }
+.op-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(6px); border-bottom: var(--line) solid var(--border); }
+.op-head .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: var(--s-4); }
+.op-head nav { display: flex; gap: var(--s-5); align-items: center; font: var(--text-sm)/1 var(--font-mono); }
+.op-head nav a { color: var(--fg-dim); text-decoration: none; }
+.op-head nav a:hover { color: var(--fg); }
+.op-brand { display: inline-flex; align-items: center; gap: var(--s-2); text-decoration: none; color: var(--fg); font: 600 var(--text-md)/1 var(--font-mono); }
+.op-brand i { font-style: normal; font-weight: 400; color: var(--fg-dim); }
+
+.op-hero { padding: clamp(64px, 14vh, 160px) 0 clamp(64px, 12vh, 140px); }
+.op-hero h1 { font-size: clamp(44px, 8vw, 104px); line-height: 0.98; letter-spacing: -0.03em; margin: var(--s-5) 0 var(--s-4); max-width: none; }
+.op-hero .sub { font: var(--text-lg)/1.5 var(--font-mono); color: var(--fg-dim); max-width: none; }
+.pill { display: inline-flex; align-items: center; gap: var(--s-2); font: 500 var(--text-xs)/1 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--fg-dim); border: var(--line) solid var(--border-strong); border-radius: 999px; padding: 7px 12px; }
+.pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
+.cd { display: grid; grid-template-columns: repeat(4, minmax(0, 120px)); gap: var(--s-3); margin-top: var(--s-7); }
+.cd div { border: var(--line) solid var(--border); border-radius: var(--r-2); padding: var(--s-4) var(--s-3); background: var(--bg-raised); }
+.cd b { display: block; font: 600 clamp(28px, 4vw, 44px)/1 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--fg); }
+.cd b.tbd { color: var(--fg-faint); }
+.cd span { display: block; margin-top: var(--s-2); font: var(--text-xs)/1 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--fg-faint); }
+.cd-note { margin-top: var(--s-3); font: var(--text-sm)/1.6 var(--font-mono); color: var(--fg-dim); }
+.cd-note b { color: var(--fg); font-weight: 600; }
+.built { margin-top: var(--s-7); font: var(--text-xs)/1.6 var(--font-mono); color: var(--fg-faint); }
+
+.op-sec { padding: var(--s-8) 0; border-top: var(--line) solid var(--border); scroll-margin-top: 60px; }
+.op-sec > .wrap > .eyebrow { display: block; margin-bottom: var(--s-3); }
+.op-sec h2 { font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.02em; margin: 0 0 var(--s-4); }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin-top: var(--s-6); }
+.three div { border-top: 2px solid var(--border-strong); padding-top: var(--s-4); }
+.three div:last-child { border-top-color: var(--accent); }
+.three b { font: 600 var(--text-xs)/1 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--fg-dim); }
+.three h3 { margin: var(--s-2) 0 var(--s-2); font-size: var(--text-xl); }
+.three p { color: var(--fg-dim); margin: 0; }
+
+.man > div { min-width: 0; }
+.man { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--s-7); margin-top: var(--s-6); align-items: start; }
+.man nav { position: sticky; top: 84px; font: var(--text-sm)/1.4 var(--font-mono); }
+.man nav .grp { color: var(--fg-faint); font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; margin: var(--s-4) 0 var(--s-2); }
+.man nav .grp:first-child { margin-top: 0; }
+.man nav a { display: block; color: var(--fg-dim); text-decoration: none; padding: 4px 0 4px var(--s-3); border-left: var(--line) solid var(--border); }
+.man nav a:hover { color: var(--fg); border-left-color: var(--accent-fg); }
+.step { margin-bottom: var(--s-7); scroll-margin-top: 80px; }
+.step h3 { display: flex; align-items: baseline; gap: var(--s-3); font-size: var(--text-xl); margin: 0 0 var(--s-2); }
+.step h3 .n { font: 500 var(--text-sm)/1 var(--font-mono); color: var(--accent-fg); }
+.step > p { color: var(--fg-dim); max-width: 70ch; }
+.step pre.code { margin-top: var(--s-3); }
+.part { font: 600 var(--text-xs)/1 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--fg); display: flex; align-items: center; gap: var(--s-3); margin: var(--s-7) 0 var(--s-5); }
+.part:first-child { margin-top: 0; }
+.part::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.preview { display: inline-block; font: 500 10px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--warn); border: var(--line) solid var(--warn); border-radius: var(--r-1); padding: 4px 6px; }
+.facts { list-style: none; padding: 0; margin: var(--s-5) 0 0; display: grid; gap: var(--s-3); max-width: 80ch; }
+.facts li { padding-left: var(--s-5); position: relative; color: var(--fg); }
+.facts li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; background: var(--accent-fg); }
+
+.flip-h { }
+.flip { display: inline-block; position: relative; perspective: 600px; color: var(--accent-fg); }
+.flip .w { display: inline-block; transform-origin: 50% 60%; backface-visibility: hidden; }
+.flip .w.out { animation: flipOut 260ms cubic-bezier(.5,0,.75,0) forwards; }
+.flip .w.in { animation: flipIn 360ms cubic-bezier(.2,.8,.3,1.2) forwards; }
+@keyframes flipOut { to { transform: rotateX(90deg) translateY(-0.15em); opacity: 0; } }
+@keyframes flipIn { from { transform: rotateX(-90deg) translateY(0.2em); opacity: 0; } to { transform: none; opacity: 1; } }
+.flip .cur { display: inline-block; width: 0.08em; height: 0.9em; background: var(--accent-fg); margin-left: 0.06em; vertical-align: -0.08em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.op-hero .lede { font-size: var(--text-lg); color: var(--fg); margin: 0 0 var(--s-2); max-width: none; }
+.type-line { min-height: 1.5em; }
+.type-line .caret { display: inline-block; width: 0.55em; height: 1.1em; background: var(--accent-fg); margin-left: 2px; vertical-align: -0.2em; animation: blink 1s steps(1) infinite; }
+.dots::after { content: ""; animation: dots 1.5s steps(4) infinite; }
+@keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { .flip .w.out, .flip .w.in, .flip .cur, .type-line .caret { animation: none; } }
+.op-foot { border-top: var(--line) solid var(--border); padding: var(--s-7) 0; font: var(--text-xs)/1.7 var(--font-mono); color: var(--fg-faint); }
+.op-foot .row1 { display: flex; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; align-items: center; margin-bottom: var(--s-4); }
+.op-foot a { color: var(--fg-dim); text-decoration: none; margin-left: var(--s-4); }
+.op-foot a:hover { color: var(--fg); }
+@media (max-width: 860px) {
+  .three { grid-template-columns: 1fr; }
+  .man { grid-template-columns: minmax(0, 1fr); }
+  .man nav { display: none; }
+  .cd { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); }
+  .cd div { padding: var(--s-3) var(--s-2); }
+  .op-head nav a.hide-sm { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="op-head"><div class="wrap">
+  <a class="op-brand" href="index.html" id="op-brand"></a>
+  <nav aria-label="Main">
+    <a href="#manual">Manual</a>
+    <a href="spec.html" class="hide-sm">Spec</a>
+    <a href="risks.html">Risks</a>
+    <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark" title="Light / dark">◐</button>
+  </nav>
+</div></header>
+
+<main>
+<section class="op-hero"><div class="wrap">
+  <span class="pill"><span class="dot"></span><span data-phase="teaser">Cooking<span class="dots" aria-hidden="true"></span> · minting not started</span><span data-phase="testnet" hidden>Testnet only</span><span data-phase="frozen" hidden>Rules frozen</span><span data-phase="live" hidden>Minting open</span><span data-phase="post" hidden>Minting ended</span></span>
+  <h1>Grinding out proof.</h1>
+  <p class="lede">A social experiment in post-quantum spending on Bitcoin.</p>
+  <p class="sub type-line"><span class="sr">Grind a vault withdrawal. Prove the work. Mint a token.</span><span id="typer" aria-hidden="true">Grind a vault withdrawal. Prove the work. Mint a token.</span><span class="caret" aria-hidden="true"></span></p>
+
+  <div class="cd" id="cd" aria-live="off">
+    <div><b class="tbd" id="cd-d">--</b><span>days</span></div>
+    <div><b class="tbd" id="cd-h">--</b><span>hours</span></div>
+    <div><b class="tbd" id="cd-m">--</b><span>min</span></div>
+    <div><b class="tbd" id="cd-s">--</b><span>sec</span></div>
+  </div>
+  <p class="cd-note">Minting opens at block <b data-cfg="startHeight">TBD</b>. <span id="cd-est">No date yet. Nothing has been minted.</span></p>
+
+  <div class="row" style="margin-top:var(--s-6)">
+    <a class="btn primary lg" href="#manual">Read the manual</a>
+    <a class="btn lg ghost" href="spec.html">Specification</a>
+  </div>
+  <p class="built">Built with Espresso's PQSB method. Not affiliated. Anon dev.</p>
+</div></section>
+
+<section class="op-sec" id="what"><div class="wrap">
+  <span class="eyebrow">What it is</span>
+  <h2 class="flip-h">Every mint is a <span class="flip" id="flip" aria-hidden="true"><span class="w">withdrawal</span></span><span class="sr">withdrawal</span>.</h2>
+  <div class="three">
+    <div><b>01 · Vault</b><h3>Lock</h3><p>A P2WSH script built with the PQSB method. It opens only with signatures of exact lengths.</p></div>
+    <div><b>02 · Work</b><h3>Grind</h3><p>Change the nonce until every position fits and the txid falls below the target.</p></div>
+    <div><b>03 · Mint</b><h3>Prove</h3><p>Broadcast the withdrawal. The indexer checks the work and credits new units to output 0.</p></div>
+  </div>
+</div></section>
+
+<section class="op-sec" id="manual"><div class="wrap">
+  <span class="eyebrow">Manual</span>
+  <h2>From zero to one mint.</h2>
+  <p style="color:var(--fg-dim);max-width:72ch">Command line first, then the indexer, then the desktop app. The indexer and the command-line tool are original code, written from scratch for this experiment. <span class="preview">Preview</span> Nothing below is released yet; command names may change before release. Do everything on testnet first.</p>
+
+  <div class="man">
+    <nav aria-label="Manual">
+      <div class="grp">Command line</div>
+      <a href="#m1">1 · Install</a><a href="#m2">2 · Connect a node</a><a href="#m3">3 · Create a vault</a><a href="#m4">4 · Fund it</a><a href="#m5">5 · Grind</a><a href="#m6">6 · Broadcast</a><a href="#m7">7 · Check</a><a href="#m8">8 · Move units</a>
+      <div class="grp">Indexer</div>
+      <a href="#i1">Run your own</a><a href="#i2">Query it</a>
+      <div class="grp">Desktop</div>
+      <a href="#c1">PQGrind Core</a>
+    </nav>
+
+    <div>
+      <div class="part">Part 1 · Command line · pqgrind</div>
+
+      <div class="step" id="m1"><h3><span class="n">1</span>Install</h3>
+        <p>One binary. Verify the checksum against the one published with the release before running it.</p>
+<pre class="code">$ shasum -a 256 pqgrind-&lt;version&gt;-&lt;platform&gt;.tar.gz
+$ tar xzf pqgrind-&lt;version&gt;-&lt;platform&gt;.tar.gz
+$ ./pqgrind --version</pre></div>
+
+      <div class="step" id="m2"><h3><span class="n">2</span>Connect a node</h3>
+        <p>Your own Bitcoin node is the default. The tool reads the chain and test-accepts transactions before it broadcasts.</p>
+<pre class="code">$ pqgrind config --network testnet --node http://127.0.0.1:18332 --cookie ~/.bitcoin/testnet3/.cookie
+<span class="c"># node reachable · synced · rules file matches published sha-256</span></pre></div>
+
+      <div class="step" id="m3"><h3><span class="n">3</span>Create a vault</h3>
+        <p>Makes fresh keys used only for minting, asks you to write the backup down, then builds a one-time vault address at the level the rules require.</p>
+<pre class="code">$ pqgrind vault new
+<span class="c"># backup shown once · confirm before continuing</span>
+vault   tb1q…            <span class="c"># P2WSH, use once</span>
+level   <span data-cfg="baseLevel">80</span>-bit</pre></div>
+
+      <div class="step" id="m4"><h3><span class="n">4</span>Fund it</h3>
+        <p>Signs the deposit and holds it. Nothing is broadcast yet: the withdrawal is built on this exact deposit.</p>
+<pre class="code">$ pqgrind fund --from &lt;your-utxo&gt; --fee-rate 12</pre></div>
+
+      <div class="step" id="m5"><h3><span class="n">5</span>Grind</h3>
+        <p>Fee rate and receiving address are frozen here: changing either later means grinding again. The search can be paused and resumed. It is a lottery, not a countdown.</p>
+<pre class="code">$ pqgrind grind --to &lt;your-address&gt; --fee-rate 12 --threads all
+attempts 1.6e9 · rate 2.1M/s · p(hit by now) 35%     <span class="c"># example output</span>
+found   nonce 500001337
+<span class="hl">all positions fit · txid below target</span></pre></div>
+
+      <div class="step" id="m6"><h3><span class="n">6</span>Broadcast</h3>
+        <p>Sends deposit and withdrawal as a pair to your node. The withdrawal is the mint.</p>
+<pre class="code">$ pqgrind broadcast</pre></div>
+
+      <div class="step" id="m7"><h3><span class="n">7</span>Check</h3>
+        <p>Asks an indexer for the verdict: every rule, pass or fail, and the units on output 0.</p>
+<pre class="code">$ pqgrind status &lt;txid&gt;
+R01–R09  pass
+units    credited to output 0</pre></div>
+
+      <div class="step" id="m8"><h3><span class="n">8</span>Move units</h3>
+        <p>Units follow sats, first in, first out. The tool builds transfers with outputs sized so that units land where you mean them to. Never import minting keys into an everyday wallet.</p>
+<pre class="code">$ pqgrind send --units 400 --to &lt;address&gt;</pre></div>
+
+      <div class="part">Part 2 · Indexer · pqgrind-indexer</div>
+
+      <div class="step" id="i1"><h3><span class="n">A</span>Run your own</h3>
+        <p>Follows your node from the start height, applies the <a href="spec.html">rules</a>, and prints a running ledger hash. Two indexers with the same hash agree on every balance.</p>
+<pre class="code">$ pqgrind-indexer --node http://127.0.0.1:8332 --from-height &lt;start&gt;
+height 9xx,xxx · mints 0 · ledger 3e1f…a90c</pre></div>
+
+      <div class="step" id="i2"><h3><span class="n">B</span>Query it</h3>
+        <p>A small HTTP API for balances and verdicts. Guides for wiring it into other explorers and wallets are being written by contributors.</p>
+<pre class="code">$ curl localhost:8801/api/status
+$ curl localhost:8801/api/tx/&lt;txid&gt;
+$ curl localhost:8801/api/address/&lt;address&gt;</pre></div>
+
+      <div class="part">Part 3 · Desktop · PQGrind Core</div>
+
+      <div class="step" id="c1"><h3><span class="n">C</span>PQGrind Core</h3>
+        <p>The same steps in a window: create vaults, grind on your own machine, broadcast, and keep unit-bearing outputs out of fees and change. Transactions can be exported as PSBT for any wallet that signs PSBTs.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="op-sec" id="before"><div class="wrap">
+  <span class="eyebrow">Before you mint</span>
+  <h2>Plain facts.</h2>
+  <ul class="facts">
+    <li>No premine. No presale. No team allocation.</li>
+    <li>The rules, the indexer and the miner are open source and published before minting starts.</li>
+    <li>The developers, the contributors and people they know may mint from the start under the same rules, and may sell.</li>
+    <li>The token has no guarantee of any value. Minting costs Bitcoin miner fees, whether or not a mint counts.</li>
+  </ul>
+  <p style="margin-top:var(--s-5)"><a href="risks.html">Read the risks</a></p>
+</div></section>
+</main>
+
+<footer class="op-foot"><div class="wrap">
+  <div class="row1"><span id="op-brand-foot"></span><span><a href="#manual">Manual</a><a href="spec.html">Spec</a><a href="risks.html">Risks</a></span></div>
+  <p>Built with Espresso’s PQSB method. Not affiliated. Started by anonymous developers, run with anonymous contributors. Nothing here is financial advice.</p>
+</div></footer>
+
+<script>
+(function () {
+  var C = window.SITE, mark = window.SITE_LABMARK ? window.SITE_LABMARK() : "";
+  var parts = String(C.lab).split(" "), last = parts.pop();
+  var word = parts.join(" ") + " <i>" + last + "</i>";
+  document.getElementById("op-brand").innerHTML = mark + "<span>" + word + "</span>";
+  document.getElementById("op-brand-foot").innerHTML = '<span class="op-brand">' + mark + "<span>" + word + "</span></span>";
+  var to = C.launch && C.launch.countdownTo ? Date.parse(C.launch.countdownTo) : NaN;
+  if (isNaN(to)) return;
+  document.getElementById("cd-est").textContent = "Estimated: " + new Date(to).toUTCString().replace(":00 GMT", " UTC") + ". The block height decides, not the clock.";
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function tick() {
+    var s = Math.max(0, Math.floor((to - Date.now()) / 1000));
+    var v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
+    ["d", "h", "m", "s"].forEach(function (k, i) { var el = document.getElementById("cd-" + k); el.textContent = pad(v[i]); el.classList.remove("tbd"); });
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+(function () {
+  var box = document.getElementById("flip"); if (!box) return;
+  var words = ["withdrawal", "grind", "proof", "lock, opened", "post-quantum spend", "txid below target"];
+  var i = 0, reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+  setInterval(function () {
+    var cur = box.querySelector(".w");
+    cur.classList.add("out");
+    setTimeout(function () {
+      i = (i + 1) % words.length;
+      cur.textContent = words[i];
+      cur.classList.remove("out"); void cur.offsetWidth; cur.classList.add("in");
+      setTimeout(function () { cur.classList.remove("in"); }, 380);
+    }, 260);
+  }, 2200);
+})();
+
+(function () {
+  var el = document.getElementById("typer"); if (!el) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var parts = ["Grind a vault withdrawal.", " Prove the work.", " Mint a token."];
+  var full = parts.join(""), stops = [], n = 0;
+  parts.forEach(function (p) { n += p.length; stops.push(n); });
+  var i = 0, dir = 1;
+  el.textContent = "";
+  function tick() {
+    i += dir; el.textContent = full.slice(0, i);
+    if (dir > 0 && i >= full.length) { dir = -1; return setTimeout(tick, 2600); }
+    if (dir < 0 && i <= 0) { dir = 1; return setTimeout(tick, 500); }
+    if (dir > 0 && stops.indexOf(i) >= 0) return setTimeout(tick, 650);
+    setTimeout(tick, dir > 0 ? 42 + Math.random() * 40 : 14);
+  }
+  setTimeout(tick, 400);
+})();
+</script>
+</body>
+</html>
