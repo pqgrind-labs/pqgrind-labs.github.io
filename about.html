@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What PQGrind is, and is not — PQGrind</title>
+<meta name="description" content="PQGrind in plain words: what it borrows (Espresso Systems&#x27; PQSB lock), what it adds (a txid target and minting rules), what it is not, and how it compares with Atomicals bitwork and Ordinals inscriptions.">
+<link rel="canonical" href="https://pqgrind.com/about.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PQGrind">
+<meta property="og:title" content="What PQGrind is, and is not — PQGrind">
+<meta property="og:description" content="PQGrind in plain words: what it borrows (Espresso Systems&#x27; PQSB lock), what it adds (a txid target and minting rules), what it is not, and how it compares with Atomicals bitwork and Ordinals inscriptions.">
+<meta property="og:url" content="https://pqgrind.com/about.html">
+<meta property="og:image" content="https://pqgrind.com/brand/share-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PQGrind Labs. Make a PQSB vault withdrawal with your own hands. Unofficial; not made, reviewed or endorsed by Espresso Systems.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@PQGrindlock">
+<meta name="twitter:title" content="What PQGrind is, and is not — PQGrind">
+<meta name="twitter:description" content="PQGrind in plain words: what it borrows (Espresso Systems&#x27; PQSB lock), what it adds (a txid target and minting rules), what it is not, and how it compares with Atomicals bitwork and Ordinals inscriptions.">
+<meta name="twitter:image" content="https://pqgrind.com/brand/share-1200x630.png">
+<link rel="alternate" type="text/markdown" href="https://pqgrind.com/llms.txt" title="Plain-text summary for machines">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+<script src="site.config.js"></script>
+<script src="site.js"></script>
+<style>
+.ab .prose-w > * { max-width: 78ch; }
+.ab .prose-w > .table-wrap { max-width: none; }
+.ab h2 { font-size: var(--text-xl); margin: var(--s-7) 0 var(--s-3); }
+.ab blockquote { margin: var(--s-4) 0; padding: var(--s-4) var(--s-5); border-left: 3px solid var(--accent); background: var(--bg-raised); }
+.ab table.data td { min-width: 180px; line-height: 1.5; }
+.ab table.data th[scope=row] { white-space: normal; min-width: 120px; }
+.ab ol li, .ab ul li { margin-bottom: var(--s-2); }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://pqgrind.com/about.html#article",
+   "url": "https://pqgrind.com/about.html",
+   "mainEntityOfPage": "https://pqgrind.com/about.html",
+   "headline": "What PQGrind is, and what it is not",
+   "description": "PQGrind in plain words: what it borrows (Espresso Systems' PQSB lock), what it adds (a txid target and minting rules), what it is not, and how it compares with Atomicals bitwork and Ordinals inscriptions.",
+   "inLanguage": "en",
+   "image": "https://pqgrind.com/brand/share-1200x630.png",
+   "author": {
+    "@id": "https://pqgrind.com/#org"
+   },
+   "publisher": {
+    "@id": "https://pqgrind.com/#org"
+   },
+   "isPartOf": {
+    "@id": "https://pqgrind.com/#website"
+   },
+   "about": {
+    "@id": "https://pqgrind.com/glossary.html#term-pqgrind"
+   },
+   "citation": [
+    {
+     "@type": "CreativeWork",
+     "name": "Espresso Systems, \"Practical Quantum Safe Bitcoin\" (paper, implementation, benchmarks)",
+     "url": "https://github.com/EspressoSystems/PQSB"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Atomicals Protocol Guide, \"Bitwork Mining\"",
+     "url": "https://atomicals-community.github.io/atomicals-guide/bitwork-mining.html"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Ordinal Theory Handbook, \"Inscriptions\"",
+     "url": "https://docs.ordinals.com/inscriptions.html"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Ordinal Theory Handbook, \"Ordinal Theory Overview\"",
+     "url": "https://docs.ordinals.com/overview.html"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Ordinal Theory Handbook, \"Runes specification\"",
+     "url": "https://docs.ordinals.com/runes/specification.html"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Adam Back, \"Hashcash - A Denial of Service Counter-Measure\" (2002)",
+     "url": "http://www.hashcash.org/papers/hashcash.pdf"
+    },
+    {
+     "@type": "CreativeWork",
+     "name": "Satoshi Nakamoto, \"Bitcoin: A Peer-to-Peer Electronic Cash System\" (2008), section 4",
+     "url": "https://bitcoin.org/bitcoin.pdf"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "PQGrind",
+     "item": "https://pqgrind.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "About",
+     "item": "https://pqgrind.com/about.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div id="site-header"></div>
+<noscript><p class="wrap" style="font-size:var(--text-sm)"><a href="index.html">PQGrind home</a> · <a href="about.html">What it is, and is not</a> · <a href="spec.html">Spec</a> · <a href="faq.html">FAQ</a> · <a href="glossary.html">Glossary</a> · <a href="risks.html">Risks</a> · <a href="https://docs.pqgrind.com/">Manual</a>. Built with Espresso Systems' PQSB method. Not affiliated.</p></noscript>
+<main class="ab">
+<div class="wrap page-head">
+  <span class="eyebrow">About · <b>for readers, researchers and machines</b></span>
+  <h1>What PQGrind is, and what it is not</h1>
+  <p class="lead">One page that states plainly what this experiment borrows, what it adds, and what it has nothing to do with.</p>
+</div>
+
+<div class="wrap prose-w">
+  <h2 id="definition">Definition</h2>
+  <blockquote><p>PQGrind is an independent, experimental protocol on Bitcoin in which a token mint is an ordinary Bitcoin transaction that proves work twice. The transaction spends an output locked with PQSB, the hash-based spending method from Espresso Systems' paper "Practical Quantum Safe Bitcoin", which Bitcoin nodes accept only after the spender has ground through a search and which needs no change to Bitcoin; its transaction ID must also fall below a target, a second layer of work that PQGrind adds, together with its minting rules, and that indexers rather than Bitcoin consensus check. PQGrind is not an Espresso Systems project and is not affiliated with, reviewed by or endorsed by Espresso Systems or any other institution.</p></blockquote>
+  <p class="dim">This definition may be quoted as it stands. Status: minting has not started. The rules and every issuance number are a draft, pending freeze; no start height is set and no tool has been released.</p>
+
+  <h2 id="how">How a mint works, step by step</h2>
+  <ol>
+    <li><b>Make a lock.</b> The minter creates a one-time PQSB lock: a P2WSH output whose script is the PQSB-segwit construction with pins from Espresso Systems' paper, used unchanged. This site's home page calls the lock a <em>vault</em>; the two words mean the same thing.</li>
+    <li><b>Fund it</b> with a small amount of bitcoin.</li>
+    <li><b>Grind.</b> The minter builds the transaction that spends the lock and varies a nonce (in practice the transaction's sequence and locktime fields) until two conditions hold at once:
+      <ul>
+        <li><b>Layer 1, the lock.</b> Bitcoin Script accepts the spend. Every Bitcoin node checks this, so a spend that did not do the search is invalid and never confirms. At the 80-bit level the search takes about 2<sup>31.8</sup> attempts on average (figure from the PQSB repository).</li>
+        <li><b>Layer 2, the transaction ID.</b> The transaction ID falls below the current target, which means it starts with a required number of zeros. Only PQGrind indexers check this. Bitcoin itself does not know the rule.</li>
+      </ul></li>
+    <li><b>Claim.</b> The same transaction carries a short claim in an <code>OP_RETURN</code> output. Its exact bytes are pending freeze.</li>
+    <li><b>Broadcast.</b> Once the transaction confirms, any indexer that applies the published rules credits new units to output 0. Units then travel with satoshis, first in, first out, in ordinary Bitcoin transactions.</li>
+  </ol>
+  <p>If layer 1 fails, the transaction is invalid. If layer 1 passes and layer 2 fails, the transaction confirms, the fee is paid, and nothing is minted.</p>
+  <p>“Transaction-level proof of work” is the name used here for this arrangement: the work is proven by one transaction, not by a block. It is not Bitcoin mining. It produces no blocks and adds nothing to Bitcoin's security.</p>
+
+  <h2 id="borrowed">What is borrowed, and what is added</h2>
+  <div class="table-wrap"><table class="data"><thead><tr><th>Part</th><th>Where it comes from</th><th>Borrowed or added</th></tr></thead><tbody>
+    <tr><td>The lock (PQSB-segwit with pins)</td><td>Espresso Systems, <i>Practical Quantum Safe Bitcoin</i> (<a href="https://github.com/EspressoSystems/PQSB" rel="noopener">repository</a>)</td><td><b>Borrowed, unchanged.</b> PQGrind adds no cryptography.</td></tr>
+    <tr><td>Requiring zeros at the start of a hash</td><td>Hashcash, then Bitcoin's block proof of work (<a href="http://www.hashcash.org/papers/hashcash.pdf" rel="noopener">Hashcash paper</a>, <a href="https://bitcoin.org/bitcoin.pdf" rel="noopener">Bitcoin paper, section 4</a>)</td><td>Borrowed idea</td></tr>
+    <tr><td>Applying that test to a transaction ID</td><td>Atomicals “bitwork” (<a href="https://atomicals-community.github.io/atomicals-guide/bitwork-mining.html" rel="noopener">guide</a>)</td><td>Borrowed idea</td></tr>
+    <tr><td>Units that follow satoshis, first in, first out</td><td>The transfer order defined by ordinal theory (<a href="https://docs.ordinals.com/overview.html" rel="noopener">overview</a>)</td><td>Borrowed idea</td></tr>
+    <tr><td>Claim carried in a runestone</td><td>Runes (<a href="https://docs.ordinals.com/runes/specification.html" rel="noopener">specification</a>)</td><td>Borrowed encoding; proposed, pending freeze</td></tr>
+    <tr><td>Making a PQSB lock spend the condition for a mint</td><td>PQGrind</td><td><b>Added</b></td></tr>
+    <tr><td>A transaction-ID target on top of the lock spend</td><td>PQGrind</td><td><b>Added</b></td></tr>
+    <tr><td>The issuance schedule and difficulty steps</td><td>PQGrind</td><td><b>Added</b>; draft, pending freeze</td></tr>
+    <tr><td>The indexer rules, and the indexer and miner software</td><td>PQGrind</td><td><b>Added</b>; written for this experiment, not yet released</td></tr>
+  </tbody></table></div>
+
+  <h2 id="not">What PQGrind is not</h2>
+  <ul>
+    <li><b>Not an Espresso Systems project.</b> Espresso Systems published the PQSB method. PQGrind uses that public method without their involvement, review or approval.</li>
+    <li><b>Not affiliated with any company, university or other institution.</b> It was started by anonymous developers and is run with anonymous contributors. PQGrind Labs is the name it publishes under, not a company.</li>
+    <li><b>Not a change to PQSB.</b> The lock is used as published.</li>
+    <li><b>Not a fork of Bitcoin, a sidechain or a soft fork.</b> A mint is an ordinary Bitcoin transaction under today's rules.</li>
+    <li><b>Not Bitcoin mining.</b> It produces no blocks. Bitcoin miners confirm the transactions as usual.</li>
+    <li><b>Not an inscription, a BRC-20 token or an ARC-20 token.</b> Nothing is inscribed, and the Atomicals indexer plays no part.</li>
+    <li><b>Not protection for your other coins.</b> Only the small amount inside a mint's lock sits behind a PQSB script, and only until it is withdrawn.</li>
+    <li><b>Not reviewed or audited</b>, and <b>not live</b>: minting has not started.</li>
+    <li><b>Not a promise of value.</b> The unit may be worth nothing, and every mint costs Bitcoin miner fees. See <a href="risks.html">Risks</a>.</li>
+  </ul>
+  <div class="alert info"><strong>The four letters “PQSB”</strong><p>PQSB is the name of Espresso Systems' method. The draft rules also use PQSB as the ticker of PQGrind's unit. The shared letters can make the unit look as if it came from the method's authors. It did not.</p></div>
+
+  <h2 id="compare">Compared with related work</h2>
+  <p>Each statement about another project is taken from that project's own documentation, linked in the last row. The other projects are named only to describe facts; none of them is involved with PQGrind.</p>
+  <div class="table-wrap"><table class="data"><thead><tr><th></th><th>PQGrind</th><th>Espresso PQSB</th><th>Atomicals bitwork (ARC-20)</th><th>Ordinals inscriptions</th></tr></thead><tbody>
+    <tr><th scope="row">What it is</th><td>An experiment in which a token mint must spend a PQSB lock and meet a transaction-ID target</td><td>A paper, an implementation and a Lean formalization of quantum-safe Bitcoin spending that works without protocol changes</td><td>An option in the Atomicals protocol to require a chosen prefix in the transaction ID before a token is awarded</td><td>A way to inscribe individual satoshis with arbitrary content</td></tr>
+    <tr><th scope="row">Published by</th><td>PQGrind Labs, a publishing name used by anonymous developers</td><td>Espresso Systems</td><td>The Atomicals project</td><td>The Ordinals project</td></tr>
+    <tr><th scope="row">Defines a token</th><td>Yes, one: units created by valid mints</td><td>None is described in the repository</td><td>Yes: ARC-20 tokens, each deployed with its own ticker</td><td>No fungible token; inscriptions are digital artifacts</td></tr>
+    <tr><th scope="row">Work required</th><td>Two layers: the lock's search, and a transaction-ID target</td><td>A signing search: about 2<sup>31.8</sup> expected trials for SegWit PQSB at the 80-bit level</td><td>One layer: a transaction-ID prefix, for example 16<sup>4</sup> hashes for a four-character prefix</td><td>None in the documented rules</td></tr>
+    <tr><th scope="row">Who checks the work</th><td>Layer 1: every Bitcoin node. Layer 2: PQGrind indexers</td><td>Bitcoin Script, run by every node</td><td>The Atomicals indexer</td><td>Not applicable</td></tr>
+    <tr><th scope="row">Who sets the difficulty</th><td>One published schedule for everyone; draft, pending freeze</td><td>The spender picks a security level</td><td>The deployer of each token</td><td>Not applicable</td></tr>
+    <tr><th scope="row">Where the data lives</th><td>A short <code>OP_RETURN</code> claim; units ride on satoshis</td><td>A P2WSH script (SegWit PQSB) or legacy script</td><td>Described in the Atomicals guide</td><td>Taproot script-path spend scripts, made in a commit and a reveal transaction</td></tr>
+    <tr><th scope="row">Status</th><td>Draft rules; minting not started</td><td>Published; spends mined on Bitcoin mainnet</td><td>See the project's own pages</td><td>See the project's own pages</td></tr>
+    <tr><th scope="row">Source</th><td><a href="https://docs.pqgrind.com/protocol/">Protocol specification</a></td><td><a href="https://github.com/EspressoSystems/PQSB" rel="noopener">github.com/EspressoSystems/PQSB</a></td><td><a href="https://atomicals-community.github.io/atomicals-guide/bitwork-mining.html" rel="noopener">Atomicals guide: Bitwork Mining</a></td><td><a href="https://docs.ordinals.com/inscriptions.html" rel="noopener">Ordinal Theory Handbook: Inscriptions</a></td></tr>
+  </tbody></table></div>
+
+  <h2 id="read">Where to read more</h2>
+  <ul>
+    <li><a href="spec.html">How a mint works</a>, a short introduction, and the <a href="https://docs.pqgrind.com/protocol/">full specification</a></li>
+    <li><a href="https://docs.pqgrind.com/concepts/two-layers-of-work.html">Two layers of work</a> and <a href="https://docs.pqgrind.com/introduction/design-lineage.html">Where each idea comes from</a>, in the manual</li>
+    <li><a href="faq.html">FAQ</a>, <a href="glossary.html">Glossary</a>, <a href="risks.html">Risks</a></li>
+    <li><a href="llms.txt">llms.txt</a>, the same summary as plain text</li>
+  </ul>
+  <p style="margin-bottom:var(--s-8)"></p>
+</div>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

@@ -3,15 +3,276 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FAQ — PQGrind</title>
+<title>FAQ: what PQGrind is, who is behind it, how minting works — PQGrind</title>
+<meta name="description" content="Short, plain answers: Is PQGrind from Espresso Systems? Is it a copy? What is transaction-level proof of work? How does it differ from Atomicals bitwork? Can I mint today?">
+<link rel="canonical" href="https://pqgrind.com/faq.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PQGrind">
+<meta property="og:title" content="FAQ: what PQGrind is, who is behind it, how minting works — PQGrind">
+<meta property="og:description" content="Short, plain answers: Is PQGrind from Espresso Systems? Is it a copy? What is transaction-level proof of work? How does it differ from Atomicals bitwork? Can I mint today?">
+<meta property="og:url" content="https://pqgrind.com/faq.html">
+<meta property="og:image" content="https://pqgrind.com/brand/share-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PQGrind Labs. Make a PQSB vault withdrawal with your own hands. Unofficial; not made, reviewed or endorsed by Espresso Systems.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@PQGrindlock">
+<meta name="twitter:title" content="FAQ: what PQGrind is, who is behind it, how minting works — PQGrind">
+<meta name="twitter:description" content="Short, plain answers: Is PQGrind from Espresso Systems? Is it a copy? What is transaction-level proof of work? How does it differ from Atomicals bitwork? Can I mint today?">
+<meta name="twitter:image" content="https://pqgrind.com/brand/share-1200x630.png">
+<link rel="alternate" type="text/markdown" href="https://pqgrind.com/llms.txt" title="Plain-text summary for machines">
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="site.css">
 <script src="site.config.js"></script>
 <script src="site.js"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "FAQPage",
+   "@id": "https://pqgrind.com/faq.html#faq",
+   "url": "https://pqgrind.com/faq.html",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://pqgrind.com/#website"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is PQGrind?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "PQGrind is an independent, experimental protocol on Bitcoin in which a token mint is an ordinary Bitcoin transaction that proves work twice. The transaction spends an output locked with PQSB, the hash-based spending method from Espresso Systems' paper \"Practical Quantum Safe Bitcoin\", which Bitcoin nodes accept only after the spender has ground through a search and which needs no change to Bitcoin; its transaction ID must also fall below a target, a second layer of work that PQGrind adds, together with its minting rules, and that indexers rather than Bitcoin consensus check. PQGrind is not an Espresso Systems project and is not affiliated with, reviewed by or endorsed by Espresso Systems or any other institution. Minting has not started, and the rules are a draft. More on what it is, and is not."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is PQGrind official? Is it affiliated with Espresso Systems?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No to both. PQGrind is an independent experiment. Espresso Systems published the PQSB method, and PQGrind uses that public method. Espresso Systems and the authors of the PQSB paper did not take part in PQGrind, have not reviewed it and have not endorsed it. PQGrind is not affiliated with any company, university or other institution."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is PQGrind a fork or a copy of something?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is not a fork of Bitcoin: there is no new chain and no change to Bitcoin's rules. It is not a copy of PQSB either. The lock is taken from the PQSB paper, unchanged and with credit, and requiring zeros in a transaction ID follows Atomicals bitwork and, before it, Hashcash. What PQGrind adds is the combination: a mint must spend a PQSB lock and meet a transaction-ID target, under one published schedule. The indexer and the miner are written for this experiment."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does PQGrind borrow, and what does it add?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It borrows the lock, which is Espresso Systems' PQSB-segwit construction with pins. It adds the second layer of work, a target that the transaction ID must fall below, and the minting rules: the claim, the issuance schedule and the indexer. The table on the About page lists each part with its source."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is transaction-level proof of work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Work that is proven by one transaction instead of by a block. A PQGrind mint proves two pieces of work. Layer 1 is the search needed to spend the PQSB lock, which every Bitcoin node checks because the script rejects the spend otherwise. Layer 2 is a transaction ID below a target, which only PQGrind indexers check. Some people call this transaction-level mining. It produces no blocks and adds nothing to Bitcoin's security."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is it different from Atomicals (ARC-20) bitwork?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Bitwork requires a chosen prefix in a transaction ID, and the Atomicals indexer checks it. PQGrind's layer 2 is the same kind of test. Layer 1 has no counterpart in bitwork: the mint must also spend a PQSB lock, and Bitcoin itself rejects that spend unless the search was done. In bitwork the deployer of each token chooses the prefix; PQGrind has one schedule for everyone. Source for bitwork: the Atomicals guide."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is it different from an Ordinals inscription?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "An inscription stores content in a Taproot script and requires no work. A PQGrind mint stores no content. It carries a short claim, and it counts only if the two layers of work were done. Source for inscriptions: the Ordinal Theory Handbook."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is this from Espresso Systems?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. This is an unofficial, independent experiment. Espresso Systems published the PQSB method; this project builds on that public method and shares its name without their involvement, review or approval. If they say they have nothing to do with it, they are right."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who is behind it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Anonymous developers started the project and wrote the rules and the tools; it is run together with anonymous contributors. There is no company; PQGrind Labs is only the name the project publishes under. Anonymous does not mean absent: the project currently decides when the rules freeze and what the tools do, until others run their own indexers."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a premine, a presale or a team allocation?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No premine, no presale, no team allocation. Every unit comes from a mint under the public rules after the start height."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the team mint?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The developers and the contributors may mint under the same rules as everyone, from the start height, and so may people they know. They may sell what they mint. The developers have had the tools longer than anyone else. The public miner is a reference implementation; faster private implementations exist, including the developers’."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it fair?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The rules are the same for everyone and public in advance. That is all. More hash power mints more, and nothing in the rules limits it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will it be listed on an exchange? What is it worth?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "There is no plan or promise of any listing, and no statement about value. It may be worth nothing and there may be nowhere to trade it. Anyone claiming to arrange listings on the project’s behalf is not speaking for it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does minting make my bitcoin safer against quantum computers?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The only coins behind a PQSB script are the few thousand sats you place in a mint vault, for the short time until you withdraw them. Your other coins are untouched."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How strong is the vault?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Read the paper rather than this site. In brief: the base level is 80 bits and describes the effort to redirect a withdrawal while it is waiting to confirm. The paper states it has not formally established when a level is sufficient for Bitcoin, that the construction has had no independent review, and that one part of the argument is not machine-checked."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is this mining?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only in the loose sense of trying nonces until a hash condition is met. It produces no blocks and adds nothing to Bitcoin’s security. Bitcoin miners confirm the transactions as usual."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does it relate to BRC-20 or Runes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Like them, it is bookkeeping done by indexers over ordinary Bitcoin transactions. Unlike them, a mint requires a specific kind of script spend plus a work condition whose difficulty changes. Balances follow outputs, as with Runes, by a first-in-first-out rule on satoshis."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is this spam?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Each mint takes roughly 1.2 kvB of block space across two transactions, and that space serves no purpose other than the mint. People who call that spam have a point, and this project does not claim an educational or security benefit to offset it. If node relay policy tightens against scripts of this kind, minting would be directly affected."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I mint today?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Nothing is released and there is no start height."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I mint on a phone or in a browser?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The search needs billions of attempts at the base level. That is a job for compiled code on a desktop or laptop, or a graphics card."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will a laptop always be enough?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It may be enough at the first difficulty step and not later. If large operators arrive at the start, a laptop may get very little even then."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I have been searching for a long time and found nothing. Is it broken?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Probably not. Each attempt is independent. Passing the average number of attempts does not make the next one more likely to succeed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "My withdrawal is stuck on a low fee. Can I raise it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not by replacing it: a new fee is a new transaction and needs a new search. The alternative is a child transaction that spends the change output with a higher fee. The reference miner does not have a command for that yet."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which wallet shows my units?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "None of the wallets you already use. They do not index this token. A watch wallet on this site can show balances once it is connected to an indexer. Do not import minting keys into a general wallet; it can spend a token-bearing output without knowing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I reuse a vault?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. One vault, one withdrawal. Change goes to a normal address, and the next mint uses a new vault."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a chat group?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Any group or account that claims to speak for the project, or messages you first, is not this project."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "PQGrind",
+     "item": "https://pqgrind.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "FAQ",
+     "item": "https://pqgrind.com/faq.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div id="site-header"></div>
+<noscript><p class="wrap" style="font-size:var(--text-sm)"><a href="index.html">PQGrind home</a> · <a href="about.html">What it is, and is not</a> · <a href="spec.html">Spec</a> · <a href="faq.html">FAQ</a> · <a href="glossary.html">Glossary</a> · <a href="risks.html">Risks</a> · <a href="https://docs.pqgrind.com/">Manual</a>. Built with Espresso Systems' PQSB method. Not affiliated.</p></noscript>
 <main>
 <div class="wrap page-head">
   <span class="eyebrow">FAQ</span>
@@ -20,8 +281,17 @@
 </div>
 <div class="wrap" style="max-width:820px">
 
-  <h2 style="font-size:var(--text-xl);margin:0 0 var(--s-2)">The project</h2>
-  <details class="faq" open><summary>Is this from Espresso Systems?</summary><div class="a"><p>No. This is an unofficial, independent experiment. Espresso Systems published the PQSB method; this project builds on that public method and shares its name without their involvement, review or approval. If they say they have nothing to do with it, they are right.</p></div></details>
+  <h2 style="font-size:var(--text-xl);margin:0 0 var(--s-2)">What it is</h2>
+  <details class="faq" open><summary>What is PQGrind?</summary><div class="a"><p>PQGrind is an independent, experimental protocol on Bitcoin in which a token mint is an ordinary Bitcoin transaction that proves work twice. The transaction spends an output locked with PQSB, the hash-based spending method from Espresso Systems' paper "Practical Quantum Safe Bitcoin", which Bitcoin nodes accept only after the spender has ground through a search and which needs no change to Bitcoin; its transaction ID must also fall below a target, a second layer of work that PQGrind adds, together with its minting rules, and that indexers rather than Bitcoin consensus check. PQGrind is not an Espresso Systems project and is not affiliated with, reviewed by or endorsed by Espresso Systems or any other institution. Minting has not started, and the rules are a draft. More on <a href="about.html">what it is, and is not</a>.</p></div></details>
+  <details class="faq"><summary>Is PQGrind official? Is it affiliated with Espresso Systems?</summary><div class="a"><p>No to both. PQGrind is an independent experiment. Espresso Systems published the PQSB method, and PQGrind uses that public method. Espresso Systems and the authors of the PQSB paper did not take part in PQGrind, have not reviewed it and have not endorsed it. PQGrind is not affiliated with any company, university or other institution.</p></div></details>
+  <details class="faq"><summary>Is PQGrind a fork or a copy of something?</summary><div class="a"><p>It is not a fork of Bitcoin: there is no new chain and no change to Bitcoin's rules. It is not a copy of PQSB either. The lock is taken from the PQSB paper, unchanged and with credit, and requiring zeros in a transaction ID follows Atomicals bitwork and, before it, Hashcash. What PQGrind adds is the combination: a mint must spend a PQSB lock and meet a transaction-ID target, under one published schedule. The indexer and the miner are written for this experiment.</p></div></details>
+  <details class="faq"><summary>What does PQGrind borrow, and what does it add?</summary><div class="a"><p>It borrows the lock, which is Espresso Systems' PQSB-segwit construction with pins. It adds the second layer of work, a target that the transaction ID must fall below, and the minting rules: the claim, the issuance schedule and the indexer. The <a href="about.html#borrowed">table on the About page</a> lists each part with its source.</p></div></details>
+  <details class="faq"><summary>What is transaction-level proof of work?</summary><div class="a"><p>Work that is proven by one transaction instead of by a block. A PQGrind mint proves two pieces of work. Layer 1 is the search needed to spend the PQSB lock, which every Bitcoin node checks because the script rejects the spend otherwise. Layer 2 is a transaction ID below a target, which only PQGrind indexers check. Some people call this transaction-level mining. It produces no blocks and adds nothing to Bitcoin's security.</p></div></details>
+  <details class="faq"><summary>How is it different from Atomicals (ARC-20) bitwork?</summary><div class="a"><p>Bitwork requires a chosen prefix in a transaction ID, and the Atomicals indexer checks it. PQGrind's layer 2 is the same kind of test. Layer 1 has no counterpart in bitwork: the mint must also spend a PQSB lock, and Bitcoin itself rejects that spend unless the search was done. In bitwork the deployer of each token chooses the prefix; PQGrind has one schedule for everyone. Source for bitwork: the <a href="https://atomicals-community.github.io/atomicals-guide/bitwork-mining.html" rel="noopener">Atomicals guide</a>.</p></div></details>
+  <details class="faq"><summary>How is it different from an Ordinals inscription?</summary><div class="a"><p>An inscription stores content in a Taproot script and requires no work. A PQGrind mint stores no content. It carries a short claim, and it counts only if the two layers of work were done. Source for inscriptions: the <a href="https://docs.ordinals.com/inscriptions.html" rel="noopener">Ordinal Theory Handbook</a>.</p></div></details>
+
+  <h2 style="font-size:var(--text-xl);margin:var(--s-7) 0 var(--s-2)">The project</h2>
+  <details class="faq"><summary>Is this from Espresso Systems?</summary><div class="a"><p>No. This is an unofficial, independent experiment. Espresso Systems published the PQSB method; this project builds on that public method and shares its name without their involvement, review or approval. If they say they have nothing to do with it, they are right.</p></div></details>
   <details class="faq"><summary>Who is behind it?</summary><div class="a"><p>Anonymous developers started the project and wrote the rules and the tools; it is run together with anonymous contributors. There is no company; <span data-cfg="lab">PQGrind Labs</span> is only the name the project publishes under. Anonymous does not mean absent: the project currently decides when the rules freeze and what the tools do, until others run their own indexers.</p></div></details>
   <details class="faq"><summary>Is there a premine, a presale or a team allocation?</summary><div class="a"><p>No premine, no presale, no team allocation. Every unit comes from a mint under the public rules after the start height.</p></div></details>
   <details class="faq"><summary>Does the team mint?</summary><div class="a"><p>The developers and the contributors may mint under the same rules as everyone, from the start height, and so may people they know. They may sell what they mint. The developers have had the tools longer than anyone else. The public miner is a reference implementation; faster private implementations exist, including the developers’.</p></div></details>

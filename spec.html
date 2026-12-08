@@ -3,7 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Specification (draft) — PQGrind</title>
+<title>How a PQGrind mint works (draft specification) — PQGrind</title>
+<meta name="description" content="A mint is a Bitcoin transaction that spends a PQSB lock, has a transaction ID with enough leading zeros, and carries a claim. Short introduction; draft, pending freeze.">
+<link rel="canonical" href="https://pqgrind.com/spec.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PQGrind">
+<meta property="og:title" content="How a PQGrind mint works (draft specification) — PQGrind">
+<meta property="og:description" content="A mint is a Bitcoin transaction that spends a PQSB lock, has a transaction ID with enough leading zeros, and carries a claim. Short introduction; draft, pending freeze.">
+<meta property="og:url" content="https://pqgrind.com/spec.html">
+<meta property="og:image" content="https://pqgrind.com/brand/share-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PQGrind Labs. Make a PQSB vault withdrawal with your own hands. Unofficial; not made, reviewed or endorsed by Espresso Systems.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@PQGrindlock">
+<meta name="twitter:title" content="How a PQGrind mint works (draft specification) — PQGrind">
+<meta name="twitter:description" content="A mint is a Bitcoin transaction that spends a PQSB lock, has a transaction ID with enough leading zeros, and carries a claim. Short introduction; draft, pending freeze.">
+<meta name="twitter:image" content="https://pqgrind.com/brand/share-1200x630.png">
+<link rel="alternate" type="text/markdown" href="https://pqgrind.com/llms.txt" title="Plain-text summary for machines">
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="site.css">
@@ -17,9 +34,63 @@
 .si ol.mint li { margin-bottom: var(--s-2); }
 .si .go { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://pqgrind.com/spec.html#article",
+   "url": "https://pqgrind.com/spec.html",
+   "mainEntityOfPage": "https://pqgrind.com/spec.html",
+   "headline": "How a PQGrind mint works",
+   "description": "A mint is a Bitcoin transaction that spends a PQSB lock, has a transaction ID with enough leading zeros, and carries a claim. Short introduction; draft, pending freeze.",
+   "inLanguage": "en",
+   "image": "https://pqgrind.com/brand/share-1200x630.png",
+   "author": {
+    "@id": "https://pqgrind.com/#org"
+   },
+   "publisher": {
+    "@id": "https://pqgrind.com/#org"
+   },
+   "isPartOf": {
+    "@id": "https://pqgrind.com/#website"
+   },
+   "about": {
+    "@id": "https://pqgrind.com/glossary.html#term-pqgrind"
+   },
+   "citation": [
+    {
+     "@type": "CreativeWork",
+     "name": "Espresso Systems, \"Practical Quantum Safe Bitcoin\" (paper, implementation, benchmarks)",
+     "url": "https://github.com/EspressoSystems/PQSB"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "PQGrind",
+     "item": "https://pqgrind.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Specification",
+     "item": "https://pqgrind.com/spec.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div id="site-header"></div>
+<noscript><p class="wrap" style="font-size:var(--text-sm)"><a href="index.html">PQGrind home</a> · <a href="about.html">What it is, and is not</a> · <a href="spec.html">Spec</a> · <a href="faq.html">FAQ</a> · <a href="glossary.html">Glossary</a> · <a href="risks.html">Risks</a> · <a href="https://docs.pqgrind.com/">Manual</a>. Built with Espresso Systems' PQSB method. Not affiliated.</p></noscript>
 <main class="si">
 <div class="wrap page-head">
   <span class="eyebrow">Specification · <b>draft, pending freeze</b></span>
@@ -48,6 +119,7 @@ valid   = int(txid) &lt; 16^(64 − zeros)     <span class="c"># ≥ `zeros` lea
   <p>Each wave asks for one more leading zero and pays half as many units per mint, in the shape of Bitcoin's halvings.</p>
 <pre class="code">R(m)    = 1000 &gt;&gt; (wave(m) − 1)           <span class="c"># units per mint, integer halving</span></pre>
   <div class="table-wrap"><table class="data"><thead><tr><th>Wave</th><th>Mints</th><th>txid starts with</th><th class="num">Units per mint</th><th class="num">Units in wave</th></tr></thead><tbody id="wave-rows"></tbody></table></div>
+  <noscript><p class="dim">The rows of this table are filled in by a script. The same draft numbers are on <a href="https://docs.pqgrind.com/reference/constants.html">Constants and difficulty</a> in the manual.</p></noscript>
   <p class="dim">Total if every mint happens: <b data-cfg="supply">20,899,200</b> units, just under 21,000,000, as in Bitcoin.</p>
   <div class="alert info"><strong>Pending freeze</strong><p>These are draft numbers. Only the frozen rules, published with their SHA-256, are in force.</p></div>
 

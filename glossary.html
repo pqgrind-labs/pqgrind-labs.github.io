@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glossary — PQGrind</title>
+<meta name="description" content="The words PQGrind uses, each with one meaning: lock and vault, grind, nonce, layer 1 and layer 2, target, transaction-level proof of work, mint, unit, wave, indexer.">
+<link rel="canonical" href="https://pqgrind.com/glossary.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PQGrind">
+<meta property="og:title" content="Glossary — PQGrind">
+<meta property="og:description" content="The words PQGrind uses, each with one meaning: lock and vault, grind, nonce, layer 1 and layer 2, target, transaction-level proof of work, mint, unit, wave, indexer.">
+<meta property="og:url" content="https://pqgrind.com/glossary.html">
+<meta property="og:image" content="https://pqgrind.com/brand/share-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PQGrind Labs. Make a PQSB vault withdrawal with your own hands. Unofficial; not made, reviewed or endorsed by Espresso Systems.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@PQGrindlock">
+<meta name="twitter:title" content="Glossary — PQGrind">
+<meta name="twitter:description" content="The words PQGrind uses, each with one meaning: lock and vault, grind, nonce, layer 1 and layer 2, target, transaction-level proof of work, mint, unit, wave, indexer.">
+<meta name="twitter:image" content="https://pqgrind.com/brand/share-1200x630.png">
+<link rel="alternate" type="text/markdown" href="https://pqgrind.com/llms.txt" title="Plain-text summary for machines">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+<script src="site.config.js"></script>
+<script src="site.js"></script>
+<style>
+.gl dl { max-width: 80ch; margin: 0 0 var(--s-8); }
+.gl dt { font: 600 var(--text-md)/1.4 var(--font-mono); margin-top: var(--s-5); scroll-margin-top: 80px; }
+.gl dd { margin: var(--s-1) 0 0; color: var(--fg-dim); }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "DefinedTermSet",
+   "@id": "https://pqgrind.com/glossary.html",
+   "url": "https://pqgrind.com/glossary.html",
+   "name": "PQGrind glossary",
+   "description": "The words PQGrind uses, each with one meaning: lock and vault, grind, nonce, layer 1 and layer 2, target, transaction-level proof of work, mint, unit, wave, indexer.",
+   "inLanguage": "en",
+   "hasDefinedTerm": [
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-pqgrind",
+     "name": "PQGrind",
+     "description": "PQGrind is an independent, experimental protocol on Bitcoin in which a token mint is an ordinary Bitcoin transaction that proves work twice. The transaction spends an output locked with PQSB, the hash-based spending method from Espresso Systems' paper \"Practical Quantum Safe Bitcoin\", which Bitcoin nodes accept only after the spender has ground through a search and which needs no change to Bitcoin; its transaction ID must also fall below a target, a second layer of work that PQGrind adds, together with its minting rules, and that indexers rather than Bitcoin consensus check. PQGrind is not an Espresso Systems project and is not affiliated with, reviewed by or endorsed by Espresso Systems or any other institution.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-pqgrind-labs",
+     "name": "PQGrind Labs",
+     "description": "The name the PQGrind experiment is published under. It is a label, not a company. The project was started by anonymous developers and is run with anonymous contributors.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-pqsb",
+     "name": "PQSB (the method)",
+     "description": "Practical Quantum Safe Bitcoin: a hash-based way to authorize Bitcoin spends, published by Espresso Systems, that works without protocol changes. It comes in two forms, PQSB-legacy and PQSB-segwit. PQGrind uses PQSB-segwit with pins, unchanged.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-pqsb-unit",
+     "name": "PQSB (the unit ticker)",
+     "description": "In the draft rules, the ticker of PQGrind's unit. It is the same four letters as Espresso Systems' method, which had no part in the unit.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-lock",
+     "name": "lock",
+     "description": "The PQSB-segwit script with pins that a mint spends: a one-time P2WSH output. The specification and the manual say lock.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-vault",
+     "name": "vault",
+     "description": "The same thing as a lock. The home page, the FAQ and the Risks page say vault, as does the PQSB repository's own builder. One vault, one withdrawal.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-withdrawal",
+     "name": "withdrawal",
+     "description": "The transaction that spends a lock (vault). In PQGrind the withdrawal is the mint.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-grind",
+     "name": "grind",
+     "description": "To search: change the nonce, recompute, and test again, until the lock accepts the spend and the transaction ID meets the target.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-nonce",
+     "name": "nonce",
+     "description": "The transaction fields the spender varies during the search; in practice sequence and locktime.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-commitment",
+     "name": "commitment",
+     "description": "A 20-byte hash pushed by the lock script, one per signature the owner prepared in advance. A lock holds 79 of them.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-opening",
+     "name": "opening",
+     "description": "A prepared signature whose hash is one of the commitments. It is revealed when the lock is spent.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-position",
+     "name": "position",
+     "description": "One of the nine checks the lock performs. Each selects one commitment and requires a signature of an exact length.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-pin",
+     "name": "pin",
+     "description": "A 32-byte value that ties one of the first four positions to its neighbour.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-level",
+     "name": "level",
+     "description": "The lock's forgery target in bits, as defined in the PQSB paper. PQGrind accepts 80 and 88.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-layer-1",
+     "name": "layer 1",
+     "description": "The lock's search. Bitcoin Script accepts the spend only if the search was done, so every Bitcoin node enforces it.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-layer-2",
+     "name": "layer 2",
+     "description": "The transaction-ID target. Only PQGrind indexers check it. A transaction that passes layer 1 and fails layer 2 confirms and mints nothing.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-target",
+     "name": "target",
+     "description": "The value a mint's transaction ID must fall below. In the draft rules it is expressed as a number of leading hex zeros; each extra zero multiplies the expected work by 16.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-tx-pow",
+     "name": "transaction-level proof of work",
+     "description": "Work proven by a single transaction instead of a block. In PQGrind it means layer 1 and layer 2 together. It is not Bitcoin mining: it produces no blocks and adds nothing to Bitcoin's security.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-mint",
+     "name": "mint",
+     "description": "A confirmed Bitcoin transaction that meets every condition of the PQGrind rules, and so creates units.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-claim",
+     "name": "claim",
+     "description": "The short OP_RETURN output a mint carries so that indexers recognise it. Its exact bytes are pending freeze.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-unit",
+     "name": "unit",
+     "description": "One marked satoshi. Units are created by valid mints and travel with satoshis, first in, first out.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-wave",
+     "name": "wave",
+     "description": "A step of the draft issuance schedule. Each wave asks for one more leading zero and pays half as many units per mint. Pending freeze.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-indexer",
+     "name": "indexer",
+     "description": "A program that applies the published rules to the Bitcoin chain and reports which transactions are mints and where the units are. Anyone can run one.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-bitwork",
+     "name": "bitwork",
+     "description": "The Atomicals name for requiring a chosen prefix in a transaction ID, checked by the Atomicals indexer. It is the precedent for PQGrind's layer 2.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://pqgrind.com/glossary.html#term-pending-freeze",
+     "name": "pending freeze",
+     "description": "Not final. Before minting starts, the rule text and constants are to be published with their SHA-256 hashes; until then every number may change.",
+     "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "PQGrind",
+     "item": "https://pqgrind.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Glossary",
+     "item": "https://pqgrind.com/glossary.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div id="site-header"></div>
+<noscript><p class="wrap" style="font-size:var(--text-sm)"><a href="index.html">PQGrind home</a> · <a href="about.html">What it is, and is not</a> · <a href="spec.html">Spec</a> · <a href="faq.html">FAQ</a> · <a href="glossary.html">Glossary</a> · <a href="risks.html">Risks</a> · <a href="https://docs.pqgrind.com/">Manual</a>. Built with Espresso Systems' PQSB method. Not affiliated.</p></noscript>
+<main class="gl">
+<div class="wrap page-head">
+  <span class="eyebrow">Glossary</span>
+  <h1>One word, one meaning</h1>
+  <p class="lead">This site says <em>vault</em> where the specification and the manual say <em>lock</em>. They are the same thing. The manual has a longer, more technical <a href="https://docs.pqgrind.com/reference/glossary.html">glossary</a>.</p>
+</div>
+<div class="wrap">
+  <dl>
+    <dt id="term-pqgrind">PQGrind</dt><dd>PQGrind is an independent, experimental protocol on Bitcoin in which a token mint is an ordinary Bitcoin transaction that proves work twice. The transaction spends an output locked with PQSB, the hash-based spending method from Espresso Systems' paper "Practical Quantum Safe Bitcoin", which Bitcoin nodes accept only after the spender has ground through a search and which needs no change to Bitcoin; its transaction ID must also fall below a target, a second layer of work that PQGrind adds, together with its minting rules, and that indexers rather than Bitcoin consensus check. PQGrind is not an Espresso Systems project and is not affiliated with, reviewed by or endorsed by Espresso Systems or any other institution.</dd>
+    <dt id="term-pqgrind-labs">PQGrind Labs</dt><dd>The name the PQGrind experiment is published under. It is a label, not a company. The project was started by anonymous developers and is run with anonymous contributors.</dd>
+    <dt id="term-pqsb">PQSB (the method)</dt><dd>Practical Quantum Safe Bitcoin: a hash-based way to authorize Bitcoin spends, published by Espresso Systems, that works without protocol changes. It comes in two forms, PQSB-legacy and PQSB-segwit. PQGrind uses PQSB-segwit with pins, unchanged.</dd>
+    <dt id="term-pqsb-unit">PQSB (the unit ticker)</dt><dd>In the draft rules, the ticker of PQGrind's unit. It is the same four letters as Espresso Systems' method, which had no part in the unit.</dd>
+    <dt id="term-lock">lock</dt><dd>The PQSB-segwit script with pins that a mint spends: a one-time P2WSH output. The specification and the manual say lock.</dd>
+    <dt id="term-vault">vault</dt><dd>The same thing as a lock. The home page, the FAQ and the Risks page say vault, as does the PQSB repository's own builder. One vault, one withdrawal.</dd>
+    <dt id="term-withdrawal">withdrawal</dt><dd>The transaction that spends a lock (vault). In PQGrind the withdrawal is the mint.</dd>
+    <dt id="term-grind">grind</dt><dd>To search: change the nonce, recompute, and test again, until the lock accepts the spend and the transaction ID meets the target.</dd>
+    <dt id="term-nonce">nonce</dt><dd>The transaction fields the spender varies during the search; in practice sequence and locktime.</dd>
+    <dt id="term-commitment">commitment</dt><dd>A 20-byte hash pushed by the lock script, one per signature the owner prepared in advance. A lock holds 79 of them.</dd>
+    <dt id="term-opening">opening</dt><dd>A prepared signature whose hash is one of the commitments. It is revealed when the lock is spent.</dd>
+    <dt id="term-position">position</dt><dd>One of the nine checks the lock performs. Each selects one commitment and requires a signature of an exact length.</dd>
+    <dt id="term-pin">pin</dt><dd>A 32-byte value that ties one of the first four positions to its neighbour.</dd>
+    <dt id="term-level">level</dt><dd>The lock's forgery target in bits, as defined in the PQSB paper. PQGrind accepts 80 and 88.</dd>
+    <dt id="term-layer-1">layer 1</dt><dd>The lock's search. Bitcoin Script accepts the spend only if the search was done, so every Bitcoin node enforces it.</dd>
+    <dt id="term-layer-2">layer 2</dt><dd>The transaction-ID target. Only PQGrind indexers check it. A transaction that passes layer 1 and fails layer 2 confirms and mints nothing.</dd>
+    <dt id="term-target">target</dt><dd>The value a mint's transaction ID must fall below. In the draft rules it is expressed as a number of leading hex zeros; each extra zero multiplies the expected work by 16.</dd>
+    <dt id="term-tx-pow">transaction-level proof of work</dt><dd>Work proven by a single transaction instead of a block. In PQGrind it means layer 1 and layer 2 together. It is not Bitcoin mining: it produces no blocks and adds nothing to Bitcoin's security.</dd>
+    <dt id="term-mint">mint</dt><dd>A confirmed Bitcoin transaction that meets every condition of the PQGrind rules, and so creates units.</dd>
+    <dt id="term-claim">claim</dt><dd>The short OP_RETURN output a mint carries so that indexers recognise it. Its exact bytes are pending freeze.</dd>
+    <dt id="term-unit">unit</dt><dd>One marked satoshi. Units are created by valid mints and travel with satoshis, first in, first out.</dd>
+    <dt id="term-wave">wave</dt><dd>A step of the draft issuance schedule. Each wave asks for one more leading zero and pays half as many units per mint. Pending freeze.</dd>
+    <dt id="term-indexer">indexer</dt><dd>A program that applies the published rules to the Bitcoin chain and reports which transactions are mints and where the units are. Anyone can run one.</dd>
+    <dt id="term-bitwork">bitwork</dt><dd>The Atomicals name for requiring a chosen prefix in a transaction ID, checked by the Atomicals indexer. It is the precedent for PQGrind's layer 2.</dd>
+    <dt id="term-pending-freeze">pending freeze</dt><dd>Not final. Before minting starts, the rule text and constants are to be published with their SHA-256 hashes; until then every number may change.</dd>
+  </dl>
+</div>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

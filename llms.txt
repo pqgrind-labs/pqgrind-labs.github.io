@@ -1,0 +1,83 @@
+# PQGrind
+
+> PQGrind is an independent, experimental protocol on Bitcoin in which a token mint is an ordinary Bitcoin transaction that proves work twice. The transaction spends an output locked with PQSB, the hash-based spending method from Espresso Systems' paper "Practical Quantum Safe Bitcoin", which Bitcoin nodes accept only after the spender has ground through a search and which needs no change to Bitcoin; its transaction ID must also fall below a target, a second layer of work that PQGrind adds, together with its minting rules, and that indexers rather than Bitcoin consensus check. PQGrind is not an Espresso Systems project and is not affiliated with, reviewed by or endorsed by Espresso Systems or any other institution.
+
+Status: minting has not started. The rules and every issuance number are a draft, pending freeze; no start height is set and no tool has been released.
+
+Base URL: https://pqgrind.com
+
+### How a mint works
+
+1. The minter creates a one-time PQSB lock: a P2WSH output whose script is the PQSB-segwit construction with pins from Espresso Systems' paper, used unchanged. The website's home page calls the lock a "vault"; the specification and the manual call it a "lock". They are the same thing.
+2. The minter funds the lock with a small amount of bitcoin.
+3. The minter builds the transaction that spends the lock and varies a nonce (the sequence and locktime fields) until two conditions hold at once.
+   - Layer 1, the lock: Bitcoin Script accepts the spend. Every Bitcoin node enforces this. A spend that did not do the search is invalid and never confirms.
+   - Layer 2, the transaction ID: the txid falls below the current target, which means it starts with a required number of hex zeros. Only PQGrind indexers check this. If layer 1 passes and layer 2 fails, the transaction confirms, the fee is paid, and nothing is minted.
+4. The same transaction carries a short claim in an OP_RETURN output (exact bytes pending freeze).
+5. After confirmation, any indexer applying the published rules credits new units to output 0. Units travel with satoshis, first in, first out.
+
+"Transaction-level proof of work" means this arrangement: work proven by one transaction, not by a block. It is not Bitcoin mining; it produces no blocks and adds nothing to Bitcoin's security.
+
+### What is borrowed and what is added
+
+- Borrowed, unchanged: the lock (PQSB-segwit with pins), from Espresso Systems, "Practical Quantum Safe Bitcoin", https://github.com/EspressoSystems/PQSB
+- Borrowed ideas: zeros at the start of a hash as proof of work (Hashcash, Bitcoin); the same test on a transaction ID (Atomicals "bitwork"); units that follow satoshis first in, first out (ordinal theory).
+- Added by PQGrind: making a PQSB lock spend the condition for a mint; the transaction-ID target on top of it; the issuance schedule (draft); the indexer rules and software.
+
+### How it differs from related work
+
+- Espresso PQSB is a method for spending bitcoin with hash-based signatures. Its repository describes no token. PQGrind is a separate experiment that uses the method.
+- Atomicals bitwork (ARC-20) requires a prefix in a transaction ID, checked by the Atomicals indexer, and each token's deployer chooses the prefix. PQGrind's layer 2 is the same kind of test; its layer 1 (a script spend that Bitcoin itself rejects unless the search was done) has no counterpart in bitwork.
+- Ordinals inscriptions store arbitrary content in Taproot script-path spend scripts and require no work. A PQGrind mint stores no content; it carries a short claim and counts only if both layers of work were done.
+
+### What PQGrind is not
+
+- Not an Espresso Systems project. Espresso Systems and the authors of the PQSB paper did not take part in it, have not reviewed it and have not endorsed it.
+- Not affiliated with any company, university or other institution. Started by anonymous developers, run with anonymous contributors. "PQGrind Labs" is a publishing name, not a company.
+- Not a fork of Bitcoin, not a sidechain, not a soft fork, not Bitcoin mining.
+- Not an inscription, a BRC-20 token or an ARC-20 token.
+- Not audited or independently reviewed. Not live: minting has not started.
+- Not a promise of value. The unit may be worth nothing; every mint costs Bitcoin miner fees.
+- Naming: "PQSB" is the name of Espresso Systems' method. The draft rules also use PQSB as the ticker of PQGrind's unit. The unit did not come from the method's authors.
+
+## Website
+
+- [Home](https://pqgrind.com/): one-page overview and a preview of the tools
+- [What PQGrind is, and is not](https://pqgrind.com/about.html): definition, steps, borrowed versus added, comparison table with sources
+- [How a mint works](https://pqgrind.com/spec.html): short introduction to the draft specification
+- [FAQ](https://pqgrind.com/faq.html): short answers, including affiliation and comparisons
+- [Glossary](https://pqgrind.com/glossary.html): one meaning per word; lock and vault are the same thing
+- [Risks](https://pqgrind.com/risks.html): how money can be lost
+- [Full text of this site](https://pqgrind.com/llms-full.txt): the pages above as one plain-text file
+
+## Manual (docs.pqgrind.com)
+
+- [Introduction](https://docs.pqgrind.com/)
+- [Status and scope](https://docs.pqgrind.com/introduction/status-and-scope.html)
+- [Where each idea comes from](https://docs.pqgrind.com/introduction/design-lineage.html)
+- [The lock](https://docs.pqgrind.com/concepts/the-lock.html)
+- [Two layers of work](https://docs.pqgrind.com/concepts/two-layers-of-work.html)
+- [Difficulty](https://docs.pqgrind.com/concepts/difficulty.html)
+- [Overview and conformance](https://docs.pqgrind.com/protocol/)
+- [Valid mint](https://docs.pqgrind.com/protocol/valid-mint.html)
+- [Constants and difficulty (pending freeze)](https://docs.pqgrind.com/reference/constants.html)
+- [Glossary](https://docs.pqgrind.com/reference/glossary.html)
+- [Security and risks](https://docs.pqgrind.com/security.html)
+- [FAQ](https://docs.pqgrind.com/faq.html)
+- [Index of every manual page](https://docs.pqgrind.com/llms.txt)
+- [Full text of the manual](https://docs.pqgrind.com/llms-full.txt)
+
+## Sources for statements about other projects
+
+- [Espresso Systems, "Practical Quantum Safe Bitcoin" (paper, implementation, benchmarks)](https://github.com/EspressoSystems/PQSB)
+- [Atomicals Protocol Guide, "Bitwork Mining"](https://atomicals-community.github.io/atomicals-guide/bitwork-mining.html)
+- [Ordinal Theory Handbook, "Inscriptions"](https://docs.ordinals.com/inscriptions.html)
+- [Ordinal Theory Handbook, "Ordinal Theory Overview"](https://docs.ordinals.com/overview.html)
+- [Ordinal Theory Handbook, "Runes specification"](https://docs.ordinals.com/runes/specification.html)
+- [Adam Back, "Hashcash - A Denial of Service Counter-Measure" (2002)](http://www.hashcash.org/papers/hashcash.pdf)
+- [Satoshi Nakamoto, "Bitcoin: A Peer-to-Peer Electronic Cash System" (2008), section 4](https://bitcoin.org/bitcoin.pdf)
+
+## Elsewhere
+
+- [X: @PQGrindlock](https://x.com/PQGrindlock)
+- [GitHub: pqgrind-labs](https://github.com/pqgrind-labs)

@@ -43,6 +43,7 @@
     ["index.html#manual", "Manual"], ["spec.html", "Spec"], ["faq.html", "FAQ"], ["risks.html", "Risks"]
   ];
   var TOOLS = [];
+  var MORE = [["about.html", "What it is, and is not"], ["glossary.html", "Glossary"], ["https://docs.pqgrind.com/", "Manual (docs)"]];
   var here = (location.pathname.split("/").pop() || "index.html");
   function link(p) { return '<a href="' + p[0] + '"' + (p[0] === here ? ' aria-current="page"' : "") + ">" + p[1] + "</a>"; }
 
@@ -80,7 +81,7 @@
       "<p>" + C.lab + " is the name this experiment is published under. It is not a company, and it makes no promise of further projects.</p>" +
       "<p>" + C.name + ": a public experiment on Bitcoin that anyone can join. No company. Started by anonymous developers, run with anonymous contributors. No premine, no presale, no team allocation.</p>" +
       '<p>No audit. No guarantee of any value. Minting costs Bitcoin miner fees. Nothing on this site is financial, legal or tax advice.</p></div>' +
-      "<div><h4>Site</h4>" + PAGES.map(link).join("") + "</div>" +
+      "<div><h4>Site</h4>" + PAGES.concat(MORE).map(link).join("") + "</div>" +
       
       "</div>" +
       '<div class="legal"><p>' + notice.replace(/<\/?b>/g, "") + "</p>" +

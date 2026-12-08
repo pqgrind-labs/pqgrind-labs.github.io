@@ -3,8 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PQGrind — grinding out proof</title>
-<meta name="description" content="Grind a vault withdrawal. Prove the work. Mint a token. A social experiment in post-quantum spending on Bitcoin. Built with Espresso's PQSB method. Not affiliated.">
+<title>PQGrind — transaction-level proof of work on Bitcoin</title>
+<meta name="description" content="An independent experiment on Bitcoin: a mint is a transaction that spends a PQSB lock and whose txid falls below a target. Built with Espresso&#x27;s PQSB method. Not affiliated.">
+<link rel="canonical" href="https://pqgrind.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PQGrind">
+<meta property="og:title" content="PQGrind — transaction-level proof of work on Bitcoin">
+<meta property="og:description" content="An independent experiment on Bitcoin: a mint is a transaction that spends a PQSB lock and whose txid falls below a target. Built with Espresso&#x27;s PQSB method. Not affiliated.">
+<meta property="og:url" content="https://pqgrind.com/">
+<meta property="og:image" content="https://pqgrind.com/brand/share-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PQGrind Labs. Make a PQSB vault withdrawal with your own hands. Unofficial; not made, reviewed or endorsed by Espresso Systems.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@PQGrindlock">
+<meta name="twitter:title" content="PQGrind — transaction-level proof of work on Bitcoin">
+<meta name="twitter:description" content="An independent experiment on Bitcoin: a mint is a transaction that spends a PQSB lock and whose txid falls below a target. Built with Espresso&#x27;s PQSB method. Not affiliated.">
+<meta name="twitter:image" content="https://pqgrind.com/brand/share-1200x630.png">
+<link rel="alternate" type="text/markdown" href="https://pqgrind.com/llms.txt" title="Plain-text summary for machines">
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="site.css">
@@ -42,6 +58,7 @@ body { min-height: 100vh; }
 .three div { border-top: 2px solid var(--border-strong); padding-top: var(--s-4); }
 .three div:last-child { border-top-color: var(--accent); }
 .three b { font: 600 var(--text-xs)/1 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--fg-dim); }
+.def { margin-top: var(--s-6); max-width: 86ch; color: var(--fg-dim); font-size: var(--text-sm); line-height: 1.65; }
 .three h3 { margin: var(--s-2) 0 var(--s-2); font-size: var(--text-xl); }
 .three p { color: var(--fg-dim); margin: 0; }
 
@@ -98,6 +115,43 @@ body { min-height: 100vh; }
   .op-head nav a.hide-sm { display: none; }
 }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://pqgrind.com/#website",
+   "name": "PQGrind",
+   "url": "https://pqgrind.com/",
+   "inLanguage": "en",
+   "description": "An independent experiment on Bitcoin: a mint is a transaction that spends a PQSB lock and whose transaction ID falls below a target. Built with Espresso Systems' PQSB method; not affiliated.",
+   "publisher": {
+    "@id": "https://pqgrind.com/#org"
+   },
+   "about": {
+    "@type": "DefinedTerm",
+    "@id": "https://pqgrind.com/glossary.html#term-pqgrind",
+    "name": "PQGrind",
+    "description": "PQGrind is an independent, experimental protocol on Bitcoin in which a token mint is an ordinary Bitcoin transaction that proves work twice. The transaction spends an output locked with PQSB, the hash-based spending method from Espresso Systems' paper \"Practical Quantum Safe Bitcoin\", which Bitcoin nodes accept only after the spender has ground through a search and which needs no change to Bitcoin; its transaction ID must also fall below a target, a second layer of work that PQGrind adds, together with its minting rules, and that indexers rather than Bitcoin consensus check. PQGrind is not an Espresso Systems project and is not affiliated with, reviewed by or endorsed by Espresso Systems or any other institution.",
+    "inDefinedTermSet": "https://pqgrind.com/glossary.html"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://pqgrind.com/#org",
+   "name": "PQGrind Labs",
+   "url": "https://pqgrind.com/",
+   "description": "PQGrind Labs is the name the PQGrind experiment is published under. It is a label, not a company. Started by anonymous developers, run with anonymous contributors.",
+   "logo": "https://pqgrind.com/brand/logo-mark-dark.svg",
+   "sameAs": [
+    "https://x.com/PQGrindlock",
+    "https://github.com/pqgrind-labs"
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="op-head"><div class="wrap">
@@ -155,6 +209,7 @@ body { min-height: 100vh; }
     <div><b>02 · Work</b><h3>Grind</h3><p>Change the nonce until every position fits and the txid falls below the target.</p></div>
     <div><b>03 · Mint</b><h3>Prove</h3><p>Broadcast the withdrawal. The indexer checks the work and credits new units to output 0.</p></div>
   </div>
+  <p class="def" id="definition">PQGrind is an independent, experimental protocol on Bitcoin in which a token mint is an ordinary Bitcoin transaction that proves work twice. The transaction spends an output locked with PQSB, the hash-based spending method from Espresso Systems' paper "Practical Quantum Safe Bitcoin", which Bitcoin nodes accept only after the spender has ground through a search and which needs no change to Bitcoin; its transaction ID must also fall below a target, a second layer of work that PQGrind adds, together with its minting rules, and that indexers rather than Bitcoin consensus check. PQGrind is not an Espresso Systems project and is not affiliated with, reviewed by or endorsed by Espresso Systems or any other institution. <a href="about.html">What it is, and is not</a></p>
 </div></section>
 
 <section class="op-sec" id="manual"><div class="wrap">
@@ -253,7 +308,7 @@ $ curl localhost:8801/api/address/&lt;address&gt;</pre></div>
 </main>
 
 <footer class="op-foot"><div class="wrap">
-  <div class="row1"><span id="op-brand-foot"></span><span><a href="#manual">Manual</a><a href="spec.html">Spec</a><a href="faq.html">FAQ</a><a href="risks.html">Risks</a></span></div>
+  <div class="row1"><span id="op-brand-foot"></span><span><a href="#manual">Manual</a><a href="spec.html">Spec</a><a href="faq.html">FAQ</a><a href="risks.html">Risks</a><a href="about.html">About</a><a href="glossary.html">Glossary</a></span></div>
   <p>Built with Espresso’s PQSB method. Not affiliated. Started by anonymous developers, run with anonymous contributors. Nothing here is financial advice.</p>
 </div></footer>
 

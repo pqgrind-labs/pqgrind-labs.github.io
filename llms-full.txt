@@ -1,0 +1,585 @@
+# PQGrind: full text of pqgrind.com
+
+> PQGrind is an independent, experimental protocol on Bitcoin in which a token mint is an ordinary Bitcoin transaction that proves work twice. The transaction spends an output locked with PQSB, the hash-based spending method from Espresso Systems' paper "Practical Quantum Safe Bitcoin", which Bitcoin nodes accept only after the spender has ground through a search and which needs no change to Bitcoin; its transaction ID must also fall below a target, a second layer of work that PQGrind adds, together with its minting rules, and that indexers rather than Bitcoin consensus check. PQGrind is not an Espresso Systems project and is not affiliated with, reviewed by or endorsed by Espresso Systems or any other institution.
+
+Status: minting has not started. The rules and every issuance number are a draft, pending freeze; no start height is set and no tool has been released.
+
+This file is generated from the site's pages. Numbers that a page fills in by script (the draft wave table) are on https://docs.pqgrind.com/reference/constants.html.
+
+---
+
+Source: https://pqgrind.com/about.html
+
+About · **for readers, researchers and machines**
+
+# What PQGrind is, and what it is not
+
+One page that states plainly what this experiment borrows, what it adds, and what it has nothing to do with.
+
+## Definition
+
+PQGrind is an independent, experimental protocol on Bitcoin in which a token mint is an ordinary Bitcoin transaction that proves work twice. The transaction spends an output locked with PQSB, the hash-based spending method from Espresso Systems' paper "Practical Quantum Safe Bitcoin", which Bitcoin nodes accept only after the spender has ground through a search and which needs no change to Bitcoin; its transaction ID must also fall below a target, a second layer of work that PQGrind adds, together with its minting rules, and that indexers rather than Bitcoin consensus check. PQGrind is not an Espresso Systems project and is not affiliated with, reviewed by or endorsed by Espresso Systems or any other institution.
+
+This definition may be quoted as it stands. Status: minting has not started. The rules and every issuance number are a draft, pending freeze; no start height is set and no tool has been released.
+
+## How a mint works, step by step
+
+- **Make a lock.** The minter creates a one-time PQSB lock: a P2WSH output whose script is the PQSB-segwit construction with pins from Espresso Systems' paper, used unchanged. This site's home page calls the lock a vault; the two words mean the same thing.
+
+- **Fund it** with a small amount of bitcoin.
+
+- **Grind.** The minter builds the transaction that spends the lock and varies a nonce (in practice the transaction's sequence and locktime fields) until two conditions hold at once:
+
+- **Layer 1, the lock.** Bitcoin Script accepts the spend. Every Bitcoin node checks this, so a spend that did not do the search is invalid and never confirms. At the 80-bit level the search takes about 2^31.8 attempts on average (figure from the PQSB repository).
+
+- **Layer 2, the transaction ID.** The transaction ID falls below the current target, which means it starts with a required number of zeros. Only PQGrind indexers check this. Bitcoin itself does not know the rule.
+
+- **Claim.** The same transaction carries a short claim in an `OP_RETURN` output. Its exact bytes are pending freeze.
+
+- **Broadcast.** Once the transaction confirms, any indexer that applies the published rules credits new units to output 0. Units then travel with satoshis, first in, first out, in ordinary Bitcoin transactions.
+
+If layer 1 fails, the transaction is invalid. If layer 1 passes and layer 2 fails, the transaction confirms, the fee is paid, and nothing is minted.
+
+“Transaction-level proof of work” is the name used here for this arrangement: the work is proven by one transaction, not by a block. It is not Bitcoin mining. It produces no blocks and adds nothing to Bitcoin's security.
+
+## What is borrowed, and what is added
+
+| Part | Where it comes from | Borrowed or added |
+|---|---|---|
+| The lock (PQSB-segwit with pins) | Espresso Systems, Practical Quantum Safe Bitcoin ([repository](https://github.com/EspressoSystems/PQSB)) | **Borrowed, unchanged.** PQGrind adds no cryptography. |
+| Requiring zeros at the start of a hash | Hashcash, then Bitcoin's block proof of work ([Hashcash paper](http://www.hashcash.org/papers/hashcash.pdf), [Bitcoin paper, section 4](https://bitcoin.org/bitcoin.pdf)) | Borrowed idea |
+| Applying that test to a transaction ID | Atomicals “bitwork” ([guide](https://atomicals-community.github.io/atomicals-guide/bitwork-mining.html)) | Borrowed idea |
+| Units that follow satoshis, first in, first out | The transfer order defined by ordinal theory ([overview](https://docs.ordinals.com/overview.html)) | Borrowed idea |
+| Claim carried in a runestone | Runes ([specification](https://docs.ordinals.com/runes/specification.html)) | Borrowed encoding; proposed, pending freeze |
+| Making a PQSB lock spend the condition for a mint | PQGrind | **Added** |
+| A transaction-ID target on top of the lock spend | PQGrind | **Added** |
+| The issuance schedule and difficulty steps | PQGrind | **Added**; draft, pending freeze |
+| The indexer rules, and the indexer and miner software | PQGrind | **Added**; written for this experiment, not yet released |
+
+## What PQGrind is not
+
+- **Not an Espresso Systems project.** Espresso Systems published the PQSB method. PQGrind uses that public method without their involvement, review or approval.
+
+- **Not affiliated with any company, university or other institution.** It was started by anonymous developers and is run with anonymous contributors. PQGrind Labs is the name it publishes under, not a company.
+
+- **Not a change to PQSB.** The lock is used as published.
+
+- **Not a fork of Bitcoin, a sidechain or a soft fork.** A mint is an ordinary Bitcoin transaction under today's rules.
+
+- **Not Bitcoin mining.** It produces no blocks. Bitcoin miners confirm the transactions as usual.
+
+- **Not an inscription, a BRC-20 token or an ARC-20 token.** Nothing is inscribed, and the Atomicals indexer plays no part.
+
+- **Not protection for your other coins.** Only the small amount inside a mint's lock sits behind a PQSB script, and only until it is withdrawn.
+
+- **Not reviewed or audited**, and **not live**: minting has not started.
+
+- **Not a promise of value.** The unit may be worth nothing, and every mint costs Bitcoin miner fees. See [Risks](https://pqgrind.com/risks.html).
+
+**The four letters “PQSB”**PQSB is the name of Espresso Systems' method. The draft rules also use PQSB as the ticker of PQGrind's unit. The shared letters can make the unit look as if it came from the method's authors. It did not.
+
+## Compared with related work
+
+Each statement about another project is taken from that project's own documentation, linked in the last row. The other projects are named only to describe facts; none of them is involved with PQGrind.
+
+| | PQGrind | Espresso PQSB | Atomicals bitwork (ARC-20) | Ordinals inscriptions |
+|---|---|---|---|---|
+| What it is | An experiment in which a token mint must spend a PQSB lock and meet a transaction-ID target | A paper, an implementation and a Lean formalization of quantum-safe Bitcoin spending that works without protocol changes | An option in the Atomicals protocol to require a chosen prefix in the transaction ID before a token is awarded | A way to inscribe individual satoshis with arbitrary content |
+| Published by | PQGrind Labs, a publishing name used by anonymous developers | Espresso Systems | The Atomicals project | The Ordinals project |
+| Defines a token | Yes, one: units created by valid mints | None is described in the repository | Yes: ARC-20 tokens, each deployed with its own ticker | No fungible token; inscriptions are digital artifacts |
+| Work required | Two layers: the lock's search, and a transaction-ID target | A signing search: about 2^31.8 expected trials for SegWit PQSB at the 80-bit level | One layer: a transaction-ID prefix, for example 16^4 hashes for a four-character prefix | None in the documented rules |
+| Who checks the work | Layer 1: every Bitcoin node. Layer 2: PQGrind indexers | Bitcoin Script, run by every node | The Atomicals indexer | Not applicable |
+| Who sets the difficulty | One published schedule for everyone; draft, pending freeze | The spender picks a security level | The deployer of each token | Not applicable |
+| Where the data lives | A short `OP_RETURN` claim; units ride on satoshis | A P2WSH script (SegWit PQSB) or legacy script | Described in the Atomicals guide | Taproot script-path spend scripts, made in a commit and a reveal transaction |
+| Status | Draft rules; minting not started | Published; spends mined on Bitcoin mainnet | See the project's own pages | See the project's own pages |
+| Source | [Protocol specification](https://docs.pqgrind.com/protocol/) | [github.com/EspressoSystems/PQSB](https://github.com/EspressoSystems/PQSB) | [Atomicals guide: Bitwork Mining](https://atomicals-community.github.io/atomicals-guide/bitwork-mining.html) | [Ordinal Theory Handbook: Inscriptions](https://docs.ordinals.com/inscriptions.html) |
+
+## Where to read more
+
+- [How a mint works](https://pqgrind.com/spec.html), a short introduction, and the [full specification](https://docs.pqgrind.com/protocol/)
+
+- [Two layers of work](https://docs.pqgrind.com/concepts/two-layers-of-work.html) and [Where each idea comes from](https://docs.pqgrind.com/introduction/design-lineage.html), in the manual
+
+- [FAQ](https://pqgrind.com/faq.html), [Glossary](https://pqgrind.com/glossary.html), [Risks](https://pqgrind.com/risks.html)
+
+- [llms.txt](https://pqgrind.com/llms.txt), the same summary as plain text
+
+---
+
+Source: https://pqgrind.com/spec.html
+
+Specification · **draft, pending freeze**
+
+# How a mint works
+
+A short introduction. The normative rules, the ones an indexer follows, are in the manual's Protocol Specification.
+
+[Read the full specification](https://docs.pqgrind.com/protocol/)[Constants and difficulty](https://docs.pqgrind.com/reference/constants.html)
+
+## A mint is a Bitcoin transaction
+
+- Input 0 spends a **PQSB-segwit lock with pins**, the script published by Espresso Systems. Bitcoin nodes accept the spend only at level 80 or 88, after a search. That is the first layer of work, enforced by Bitcoin itself.
+
+- The transaction ID starts with as many hex zeros as the current wave asks for. That is the second layer, checked by indexers.
+
+- An `OP_RETURN` output carries the claim, a Runes runestone (proposed: `6a5d087fd0a2cd92b4a013`).
+
+A valid mint marks the first `R` satoshis of input 0. Each marked satoshi is one PQSB unit, and units travel with satoshis, first in, first out.
+
+## Work
+
+```
+zeros = wave(m) − 1 # m = valid mints in earlier blocks
+valid = int(txid) Each extra leading zero multiplies the expected work by 16. An 88-bit lock is accepted and gets no extra credit.
+
+**Simulation, not the rule.** The txid is a real double SHA-256 of a made-up transaction; the nine lengths are drawn with made-up odds so a result shows up within seconds. A real 80-bit search needs about 2^31.8 attempts on average.
+
+## Waves
+
+Each wave asks for one more leading zero and pays half as many units per mint, in the shape of Bitcoin's halvings.
+
+```
+R(m) = 1000 >> (wave(m) − 1) # units per mint, integer halving
+```
+
+| Wave | Mints | txid starts with | Units per mint | Units in wave |
+|---|---|---|---|---|
+
+Total if every mint happens: 20,899,200 units, just under 21,000,000, as in Bitcoin.
+
+**Pending freeze**These are draft numbers. Only the frozen rules, published with their SHA-256, are in force.
+
+[Full specification](https://docs.pqgrind.com/protocol/)[Manual](https://docs.pqgrind.com/)
+
+---
+
+Source: https://pqgrind.com/faq.html
+
+FAQ
+
+# Short answers
+
+Where the honest answer is “no” or “nobody knows”, that is the answer given.
+
+## What it is
+
+**Q: What is PQGrind?**
+
+PQGrind is an independent, experimental protocol on Bitcoin in which a token mint is an ordinary Bitcoin transaction that proves work twice. The transaction spends an output locked with PQSB, the hash-based spending method from Espresso Systems' paper "Practical Quantum Safe Bitcoin", which Bitcoin nodes accept only after the spender has ground through a search and which needs no change to Bitcoin; its transaction ID must also fall below a target, a second layer of work that PQGrind adds, together with its minting rules, and that indexers rather than Bitcoin consensus check. PQGrind is not an Espresso Systems project and is not affiliated with, reviewed by or endorsed by Espresso Systems or any other institution. Minting has not started, and the rules are a draft. More on [what it is, and is not](https://pqgrind.com/about.html).
+
+**Q: Is PQGrind official? Is it affiliated with Espresso Systems?**
+
+No to both. PQGrind is an independent experiment. Espresso Systems published the PQSB method, and PQGrind uses that public method. Espresso Systems and the authors of the PQSB paper did not take part in PQGrind, have not reviewed it and have not endorsed it. PQGrind is not affiliated with any company, university or other institution.
+
+**Q: Is PQGrind a fork or a copy of something?**
+
+It is not a fork of Bitcoin: there is no new chain and no change to Bitcoin's rules. It is not a copy of PQSB either. The lock is taken from the PQSB paper, unchanged and with credit, and requiring zeros in a transaction ID follows Atomicals bitwork and, before it, Hashcash. What PQGrind adds is the combination: a mint must spend a PQSB lock and meet a transaction-ID target, under one published schedule. The indexer and the miner are written for this experiment.
+
+**Q: What does PQGrind borrow, and what does it add?**
+
+It borrows the lock, which is Espresso Systems' PQSB-segwit construction with pins. It adds the second layer of work, a target that the transaction ID must fall below, and the minting rules: the claim, the issuance schedule and the indexer. The [table on the About page](https://pqgrind.com/about.html#borrowed) lists each part with its source.
+
+**Q: What is transaction-level proof of work?**
+
+Work that is proven by one transaction instead of by a block. A PQGrind mint proves two pieces of work. Layer 1 is the search needed to spend the PQSB lock, which every Bitcoin node checks because the script rejects the spend otherwise. Layer 2 is a transaction ID below a target, which only PQGrind indexers check. Some people call this transaction-level mining. It produces no blocks and adds nothing to Bitcoin's security.
+
+**Q: How is it different from Atomicals (ARC-20) bitwork?**
+
+Bitwork requires a chosen prefix in a transaction ID, and the Atomicals indexer checks it. PQGrind's layer 2 is the same kind of test. Layer 1 has no counterpart in bitwork: the mint must also spend a PQSB lock, and Bitcoin itself rejects that spend unless the search was done. In bitwork the deployer of each token chooses the prefix; PQGrind has one schedule for everyone. Source for bitwork: the [Atomicals guide](https://atomicals-community.github.io/atomicals-guide/bitwork-mining.html).
+
+**Q: How is it different from an Ordinals inscription?**
+
+An inscription stores content in a Taproot script and requires no work. A PQGrind mint stores no content. It carries a short claim, and it counts only if the two layers of work were done. Source for inscriptions: the [Ordinal Theory Handbook](https://docs.ordinals.com/inscriptions.html).
+
+## The project
+
+**Q: Is this from Espresso Systems?**
+
+No. This is an unofficial, independent experiment. Espresso Systems published the PQSB method; this project builds on that public method and shares its name without their involvement, review or approval. If they say they have nothing to do with it, they are right.
+
+**Q: Who is behind it?**
+
+Anonymous developers started the project and wrote the rules and the tools; it is run together with anonymous contributors. There is no company; PQGrind Labs is only the name the project publishes under. Anonymous does not mean absent: the project currently decides when the rules freeze and what the tools do, until others run their own indexers.
+
+**Q: Is there a premine, a presale or a team allocation?**
+
+No premine, no presale, no team allocation. Every unit comes from a mint under the public rules after the start height.
+
+**Q: Does the team mint?**
+
+The developers and the contributors may mint under the same rules as everyone, from the start height, and so may people they know. They may sell what they mint. The developers have had the tools longer than anyone else. The public miner is a reference implementation; faster private implementations exist, including the developers’.
+
+**Q: Is it fair?**
+
+The rules are the same for everyone and public in advance. That is all. More hash power mints more, and nothing in the rules limits it.
+
+**Q: Will it be listed on an exchange? What is it worth?**
+
+There is no plan or promise of any listing, and no statement about value. It may be worth nothing and there may be nowhere to trade it. Anyone claiming to arrange listings on the project’s behalf is not speaking for it.
+
+## What it does and does not do
+
+**Q: Does minting make my bitcoin safer against quantum computers?**
+
+No. The only coins behind a PQSB script are the few thousand sats you place in a mint vault, for the short time until you withdraw them. Your other coins are untouched.
+
+**Q: How strong is the vault?**
+
+Read the paper rather than this site. In brief: the base level is 80 bits and describes the effort to redirect a withdrawal while it is waiting to confirm. The paper states it has not formally established when a level is sufficient for Bitcoin, that the construction has had no independent review, and that one part of the argument is not machine-checked.
+
+**Q: Is this mining?**
+
+Only in the loose sense of trying nonces until a hash condition is met. It produces no blocks and adds nothing to Bitcoin’s security. Bitcoin miners confirm the transactions as usual.
+
+**Q: How does it relate to BRC-20 or Runes?**
+
+Like them, it is bookkeeping done by indexers over ordinary Bitcoin transactions. Unlike them, a mint requires a specific kind of script spend plus a work condition whose difficulty changes. Balances follow outputs, as with Runes, by a first-in-first-out rule on satoshis.
+
+**Q: Is this spam?**
+
+Each mint takes roughly 1.2 kvB of block space across two transactions, and that space serves no purpose other than the mint. People who call that spam have a point, and this project does not claim an educational or security benefit to offset it. If node relay policy tightens against scripts of this kind, minting would be directly affected.
+
+## Doing it
+
+**Q: Can I mint today?**
+
+No. Nothing is released and there is no start height.
+
+**Q: Can I mint on a phone or in a browser?**
+
+No. The search needs billions of attempts at the base level. That is a job for compiled code on a desktop or laptop, or a graphics card.
+
+**Q: Will a laptop always be enough?**
+
+No. It may be enough at the first difficulty step and not later. If large operators arrive at the start, a laptop may get very little even then.
+
+**Q: I have been searching for a long time and found nothing. Is it broken?**
+
+Probably not. Each attempt is independent. Passing the average number of attempts does not make the next one more likely to succeed.
+
+**Q: My withdrawal is stuck on a low fee. Can I raise it?**
+
+Not by replacing it: a new fee is a new transaction and needs a new search. The alternative is a child transaction that spends the change output with a higher fee. The reference miner does not have a command for that yet.
+
+**Q: Which wallet shows my units?**
+
+None of the wallets you already use. They do not index this token. A watch wallet on this site can show balances once it is connected to an indexer. Do not import minting keys into a general wallet; it can spend a token-bearing output without knowing.
+
+**Q: Can I reuse a vault?**
+
+No. One vault, one withdrawal. Change goes to a normal address, and the next mint uses a new vault.
+
+**Q: Is there a chat group?**
+
+No. Any group or account that claims to speak for the project, or messages you first, is not this project.
+
+---
+
+Source: https://pqgrind.com/glossary.html
+
+Glossary
+
+# One word, one meaning
+
+This site says vault where the specification and the manual say lock. They are the same thing. The manual has a longer, more technical [glossary](https://docs.pqgrind.com/reference/glossary.html).
+
+**PQGrind**: PQGrind is an independent, experimental protocol on Bitcoin in which a token mint is an ordinary Bitcoin transaction that proves work twice. The transaction spends an output locked with PQSB, the hash-based spending method from Espresso Systems' paper "Practical Quantum Safe Bitcoin", which Bitcoin nodes accept only after the spender has ground through a search and which needs no change to Bitcoin; its transaction ID must also fall below a target, a second layer of work that PQGrind adds, together with its minting rules, and that indexers rather than Bitcoin consensus check. PQGrind is not an Espresso Systems project and is not affiliated with, reviewed by or endorsed by Espresso Systems or any other institution.
+
+**PQGrind Labs**: The name the PQGrind experiment is published under. It is a label, not a company. The project was started by anonymous developers and is run with anonymous contributors.
+
+**PQSB (the method)**: Practical Quantum Safe Bitcoin: a hash-based way to authorize Bitcoin spends, published by Espresso Systems, that works without protocol changes. It comes in two forms, PQSB-legacy and PQSB-segwit. PQGrind uses PQSB-segwit with pins, unchanged.
+
+**PQSB (the unit ticker)**: In the draft rules, the ticker of PQGrind's unit. It is the same four letters as Espresso Systems' method, which had no part in the unit.
+
+**lock**: The PQSB-segwit script with pins that a mint spends: a one-time P2WSH output. The specification and the manual say lock.
+
+**vault**: The same thing as a lock. The home page, the FAQ and the Risks page say vault, as does the PQSB repository's own builder. One vault, one withdrawal.
+
+**withdrawal**: The transaction that spends a lock (vault). In PQGrind the withdrawal is the mint.
+
+**grind**: To search: change the nonce, recompute, and test again, until the lock accepts the spend and the transaction ID meets the target.
+
+**nonce**: The transaction fields the spender varies during the search; in practice sequence and locktime.
+
+**commitment**: A 20-byte hash pushed by the lock script, one per signature the owner prepared in advance. A lock holds 79 of them.
+
+**opening**: A prepared signature whose hash is one of the commitments. It is revealed when the lock is spent.
+
+**position**: One of the nine checks the lock performs. Each selects one commitment and requires a signature of an exact length.
+
+**pin**: A 32-byte value that ties one of the first four positions to its neighbour.
+
+**level**: The lock's forgery target in bits, as defined in the PQSB paper. PQGrind accepts 80 and 88.
+
+**layer 1**: The lock's search. Bitcoin Script accepts the spend only if the search was done, so every Bitcoin node enforces it.
+
+**layer 2**: The transaction-ID target. Only PQGrind indexers check it. A transaction that passes layer 1 and fails layer 2 confirms and mints nothing.
+
+**target**: The value a mint's transaction ID must fall below. In the draft rules it is expressed as a number of leading hex zeros; each extra zero multiplies the expected work by 16.
+
+**transaction-level proof of work**: Work proven by a single transaction instead of a block. In PQGrind it means layer 1 and layer 2 together. It is not Bitcoin mining: it produces no blocks and adds nothing to Bitcoin's security.
+
+**mint**: A confirmed Bitcoin transaction that meets every condition of the PQGrind rules, and so creates units.
+
+**claim**: The short OP_RETURN output a mint carries so that indexers recognise it. Its exact bytes are pending freeze.
+
+**unit**: One marked satoshi. Units are created by valid mints and travel with satoshis, first in, first out.
+
+**wave**: A step of the draft issuance schedule. Each wave asks for one more leading zero and pays half as many units per mint. Pending freeze.
+
+**indexer**: A program that applies the published rules to the Bitcoin chain and reports which transactions are mints and where the units are. Anyone can run one.
+
+**bitwork**: The Atomicals name for requiring a chosen prefix in a transaction ID, checked by the Atomicals indexer. It is the precedent for PQGrind's layer 2.
+
+**pending freeze**: Not final. Before minting starts, the rule text and constants are to be published with their SHA-256 hashes; until then every number may change.
+
+---
+
+Source: https://pqgrind.com/risks.html
+
+Risks · **read before anything else**
+
+# How you can lose money here
+
+This is an experiment run by a small anonymous group. The software has had no audit. Use only an amount you can lose entirely.
+
+**In one paragraph**
+Fees you pay are gone whether or not your mint counts. Units can be destroyed by an ordinary wallet. The token may have no value and no market. The ledger exists only in indexer software, written by the project, which may contain mistakes. Nobody will reimburse a loss.
+
+## Who this is, and is not
+
+This is an unofficial, independent public experiment. PQSB is the name of a method published by Espresso Systems, and this project only builds an experiment on top of that public method. Espresso Systems and the authors of the PQSB paper have no relationship with it: they did not take part in, review or endorse this token, and none of their logos, colours or page designs are used. The same holds for every other project, wallet, explorer and company whose name appears on this site; names are used only to state facts.
+
+The token carries the same four letters as the method. That can make it look as if it came from the method’s authors. It did not.
+
+The project was started by anonymous developers, who wrote the rules and the tools, and is run together with anonymous contributors. PQGrind Labs is the name the project publishes under; it is a label, not a company. There is no company, no foundation and no support desk. Anyone can take part; nobody is in charge of making it work for you. If the developers stop, nobody is obliged to continue.
+
+## The developers’ interests
+
+- No premine, no presale, no team allocation.
+
+- The rules, the indexer and the reference miner are published before minting starts.
+
+- Minting opens at the announced height for everyone, including the developers. The developers have had the tools longer than anyone else and may mint under the same rules.
+
+- The developers, the contributors and people they know may mint from the start under the same rules, and may sell what they mint.
+
+- The public miner is a reference implementation. Faster private implementations exist, including the developers’.
+
+- Until other people run indexers and a second implementation exists, the project alone decides how the rules are read.
+
+## Your bitcoin
+
+- **Fees are spent regardless.** A mint is two transactions. If the withdrawal is rejected by the rules, confirms after the difficulty has risen, or loses a race, you have paid for block space and received nothing.
+
+- **No fee bumping.** The fee is part of what gets hashed. A stuck withdrawal cannot be replaced without a new search.
+
+- **Crowding.** Many people minting at once push fee rates up, mostly for each other.
+
+- **Software faults.** A bug in the miner can build a transaction that loses the vault’s contents. Use fresh keys and small amounts only.
+
+- **Fake tools.** A “miner” from any source other than the links published on this site should be assumed to steal keys.
+
+## The token
+
+- The token comes with no guarantee of any value, and minting costs Bitcoin miner fees. It carries no claim on anything and may be worth nothing.
+
+- There may never be anywhere to trade it. No listing is planned or promised.
+
+- Hash power decides who mints. A large operator can take most of a difficulty step, including the first one, within hours.
+
+- Indexers can disagree. Then there are two ledgers and no authority to pick one.
+
+- If a flaw in the rules is exploited on mainnet, the possible responses (declaring part of the ledger void, or replacing the rules) both damage every holder.
+
+## Operating mistakes
+
+- **Spending a token-bearing output by accident.** To any ordinary wallet it is a 1,000-sat coin. If it is used as a fee or merged carelessly, the units are destroyed or end up with someone else.
+
+- **Reusing a vault.** A vault address works once. Coins sent to it after its withdrawal can be taken by others.
+
+- **Losing the backup.** A funded vault without its backup cannot be opened.
+
+- **Editing after the search.** Any change to fee, amounts or addresses invalidates the nonce.
+
+The [manual](https://pqgrind.com/index.html#manual) lists these with what to do in each case.
+
+## The method
+
+These are limits the PQSB paper states about its own construction. They are summarised here; read the paper for the exact wording.
+
+- The construction has had no independent review, and one part of its security argument is not machine-checked.
+
+- A level describes protection for a withdrawal while it is in flight, between broadcast and confirmation. The paper says it has not formally established when a level is sufficient for Bitcoin.
+
+- The experiments use nLockTime and nSequence as the nonce, which is outside the model the proofs are written for.
+
+- Each lock is single-use.
+
+- Each withdrawal also carries an ordinary ECDSA signature.
+
+On top of that, this project’s own additions (the mint condition, the difficulty schedule, the first-in-first-out transfer rule and the indexer) have been reviewed by nobody but their author. How cheaply a third party could copy a broadcast withdrawal and redirect the mint to themselves is bounded by the vault’s level and has not been analysed further.
+
+## Network and policy
+
+- The withdrawal relies on today’s default relay rules. If node operators or miners filter scripts of this shape, minting gets harder or stops.
+
+- Each mint consumes block space for no purpose other than itself. Expect criticism, and expect that some of it is fair.
+
+- A chain reorganisation can undo a mint that looked confirmed.
+
+## Law and tax
+
+Rules about tokens differ by country and can apply to you personally. Finding out is your responsibility. Nothing on this site is legal, tax or financial advice, and no one involved is offering any.
+
+---
+
+Source: https://pqgrind.com/
+
+What it is
+
+## Every mint is a withdrawal.
+
+**01 · Vault**
+
+### Lock
+
+A P2WSH script built with the PQSB method. It opens only with signatures of exact lengths.
+
+**02 · Work**
+
+### Grind
+
+Change the nonce until every position fits and the txid falls below the target.
+
+**03 · Mint**
+
+### Prove
+
+Broadcast the withdrawal. The indexer checks the work and credits new units to output 0.
+
+PQGrind is an independent, experimental protocol on Bitcoin in which a token mint is an ordinary Bitcoin transaction that proves work twice. The transaction spends an output locked with PQSB, the hash-based spending method from Espresso Systems' paper "Practical Quantum Safe Bitcoin", which Bitcoin nodes accept only after the spender has ground through a search and which needs no change to Bitcoin; its transaction ID must also fall below a target, a second layer of work that PQGrind adds, together with its minting rules, and that indexers rather than Bitcoin consensus check. PQGrind is not an Espresso Systems project and is not affiliated with, reviewed by or endorsed by Espresso Systems or any other institution. [What it is, and is not](https://pqgrind.com/about.html)
+
+Manual
+
+## From zero to one mint.
+
+Command line first, then the indexer, then the desktop app. The indexer and the command-line tool are original code, written from scratch for this experiment. Preview Nothing below is released yet; command names may change before release. Do everything on testnet first.
+
+Part 1 · Command line · pqgrind
+
+### 1Install
+
+One binary. Verify the checksum against the one published with the release before running it.
+
+```
+$ shasum -a 256 pqgrind--.tar.gz
+$ tar xzf pqgrind--.tar.gz
+$ ./pqgrind --version
+```
+
+### 2Connect a node
+
+Your own Bitcoin node is the default. The tool reads the chain and test-accepts transactions before it broadcasts.
+
+```
+$ pqgrind config --network testnet --node http://127.0.0.1:18332 --cookie ~/.bitcoin/testnet3/.cookie
+# node reachable · synced · rules file matches published sha-256
+```
+
+### 3Create a vault
+
+Makes fresh keys used only for minting, asks you to write the backup down, then builds a one-time vault address at the level the rules require.
+
+```
+$ pqgrind vault new
+# backup shown once · confirm before continuing
+vault tb1q… # P2WSH, use once
+level 80-bit
+```
+
+### 4Fund it
+
+Signs the deposit and holds it. Nothing is broadcast yet: the withdrawal is built on this exact deposit.
+
+```
+$ pqgrind fund --from --fee-rate 12
+```
+
+### 5Grind
+
+Fee rate and receiving address are frozen here: changing either later means grinding again. The search can be paused and resumed. It is a lottery, not a countdown.
+
+```
+$ pqgrind grind --to --fee-rate 12 --threads all
+attempts 1.6e9 · rate 2.1M/s · p(hit by now) 35% # example output
+found nonce 500001337
+all positions fit · txid below target
+```
+
+### 6Broadcast
+
+Sends deposit and withdrawal as a pair to your node. The withdrawal is the mint.
+
+```
+$ pqgrind broadcast
+```
+
+### 7Check
+
+Asks an indexer for the verdict: every rule, pass or fail, and the units on output 0.
+
+```
+$ pqgrind status
+R01–R09 pass
+units credited to output 0
+```
+
+### 8Move units
+
+Units follow sats, first in, first out. The tool builds transfers with outputs sized so that units land where you mean them to. Never import minting keys into an everyday wallet.
+
+```
+$ pqgrind send --units 400 --to
+```
+
+Part 2 · Indexer · pqgrind-indexer
+
+### ARun your own
+
+Follows your node from the start height, applies the [rules](https://pqgrind.com/spec.html), and prints a running ledger hash. Two indexers with the same hash agree on every balance.
+
+```
+$ pqgrind-indexer --node http://127.0.0.1:8332 --from-height
+height 9xx,xxx · mints 0 · ledger 3e1f…a90c
+```
+
+### BQuery it
+
+A small HTTP API for balances and verdicts. Guides for wiring it into other explorers and wallets are being written by contributors.
+
+```
+$ curl localhost:8801/api/status
+$ curl localhost:8801/api/tx/
+$ curl localhost:8801/api/address/
+```
+
+Part 3 · Desktop · PQGrind Core
+
+### CPQGrind Core
+
+The same steps in a window: create vaults, grind on your own machine, broadcast, and keep unit-bearing outputs out of fees and change. Transactions can be exported as PSBT for any wallet that signs PSBTs.
+
+Before you mint
+
+## Plain facts.
+
+- No premine. No presale. No team allocation.
+
+- The rules, the indexer and the miner are open source and published before minting starts.
+
+- The developers, the contributors and people they know may mint from the start under the same rules, and may sell.
+
+- The token has no guarantee of any value. Minting costs Bitcoin miner fees, whether or not a mint counts.
+
+[Read the risks](https://pqgrind.com/risks.html)
